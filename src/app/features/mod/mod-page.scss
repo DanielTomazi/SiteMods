@@ -1,0 +1,220 @@
+:host {
+  position: relative;
+  display: block;
+  isolation: isolate;
+
+  --backdrop-height: 34rem;
+  --backdrop-opacity: 0.45;
+  --backdrop-blur: 1.5rem;
+  --backdrop-scale: 1.1;
+}
+
+.container {
+  padding-top: calc(var(--header) + 1.25rem);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+  margin-top: 0.75rem;
+}
+
+.panel {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  background: rgb(22 24 30 / 0.94);
+  border-radius: var(--radius);
+
+  h1 {
+    font-size: 1.875rem;
+  }
+
+  .button {
+    min-height: 3.25rem;
+  }
+
+  dl {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+
+    div {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: space-between;
+      padding-block: 0.6rem;
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  dt {
+    color: var(--ink-soft);
+  }
+
+  dd {
+    font-weight: 550;
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.summary {
+  margin-bottom: 0.6rem;
+  color: color-mix(in oklab, var(--ink) 85%, transparent);
+}
+
+.size {
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.details {
+  margin-top: 3rem;
+}
+
+[ngTabList] {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  margin-bottom: 2.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+
+  li {
+    flex: none;
+    padding: 0.85rem 0.1rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &[aria-selected='true'] {
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+  }
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+
+  > div:not(.prose) > h2 {
+    margin-top: 3rem;
+  }
+}
+
+.prose {
+  max-width: 44rem;
+
+  p + p {
+    margin-top: 1rem;
+  }
+
+  h2 {
+    margin-bottom: 0.9rem;
+    font-size: 1.1875rem;
+  }
+
+  p + h2 {
+    margin-top: 2.25rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.6rem;
+    padding-left: 1.15rem;
+    color: color-mix(in oklab, var(--ink) 85%, transparent);
+    list-style: disc;
+  }
+
+  li::marker {
+    color: var(--accent);
+  }
+}
+
+p.prose {
+  margin-top: 0.75rem;
+}
+
+.aside {
+  position: sticky;
+  top: calc(var(--header) + 1rem);
+  display: grid;
+  gap: 1rem;
+}
+
+.controls {
+  padding: 1.5rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+
+  h3 {
+    margin-bottom: 0.75rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  div {
+    display: grid;
+    grid-template-columns: 4.75rem 1fr;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  dt {
+    display: flex;
+    gap: 0.35rem;
+  }
+}
+
+.files {
+  max-width: 56rem;
+  margin-block: 1.5rem 2rem;
+
+  div {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) 1fr;
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+
+  dd {
+    color: var(--ink-soft);
+  }
+}
+
+@media (max-width: 64rem) {
+  .top,
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aside {
+    position: static;
+  }
+}
+
+@media (max-width: 40rem) {
+  .files div {
+    grid-template-columns: 1fr;
+  }
+}

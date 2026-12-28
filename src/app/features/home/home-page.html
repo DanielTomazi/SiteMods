@@ -1,0 +1,23 @@
+<gm-backdrop [image]="highlighted().backdrop" />
+
+<div class="container">
+  <header>
+    <h1>Biblioteca de mods</h1>
+    <p>Escolha um jogo para ver os mods, as imagens e como instalar.</p>
+    <button type="button" (click)="search.opened.set(true)">
+      <gm-icon name="search" />
+      Buscar jogo ou mod
+    </button>
+  </header>
+
+  @for (shelf of shelves; track shelf.console.id) {
+    <section [attr.aria-labelledby]="shelf.console.id">
+      <h2 [id]="shelf.console.id">
+        <a [routerLink]="['/consoles', shelf.console.id]">
+          {{ shelf.console.name }} <gm-icon name="chevron" />
+        </a>
+      </h2>
+      <gm-game-grid [games]="shelf.games" (highlighted)="highlighted.set($event)" />
+    </section>
+  }
+</div>

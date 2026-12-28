@@ -1,0 +1,29 @@
+.container {
+  padding-top: calc(var(--header) + 3.5rem);
+
+  > :not(h1) {
+    max-width: 44rem;
+  }
+}
+
+.intro {
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+}
+
+section {
+  margin-top: 2.25rem;
+
+  p {
+    color: var(--ink-soft);
+  }
+}
+
+h2 {
+  margin-bottom: 0.4rem;
+  font-size: 1.1875rem;
+}
+
+.button {
+  margin-top: 2.5rem;
+}

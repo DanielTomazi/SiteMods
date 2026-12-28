@@ -1,0 +1,47 @@
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog #dialog aria-label="Buscar no site" (close)="closed()" (click)="closeOnBackdrop($event)">
+  <div class="panel">
+    <form role="search" (submit)="confirm($event)">
+      <gm-icon name="search" />
+      <input
+        id="search-input"
+        type="text"
+        role="combobox"
+        placeholder="Buscar jogo ou mod"
+        autocomplete="off"
+        aria-label="Buscar"
+        aria-controls="search-results"
+        aria-autocomplete="list"
+        [attr.aria-expanded]="results().length > 0"
+        [attr.aria-activedescendant]="results().length ? 'search-option-' + active() : null"
+        [formField]="fields.text"
+        (keydown.arrowdown)="move(1, $event)"
+        (keydown.arrowup)="move(-1, $event)"
+      />
+      <button type="button" (click)="closed()" aria-label="Fechar busca">
+        <gm-icon name="close" />
+      </button>
+    </form>
+
+    <div id="search-results" role="listbox" aria-label="Resultados">
+      @for (entry of results(); track entry.id; let index = $index) {
+        <div
+          role="option"
+          tabindex="-1"
+          [id]="'search-option-' + index"
+          [attr.aria-selected]="index === active()"
+          (click)="go(entry)"
+          (keydown.enter)="go(entry)"
+          (pointermove)="active.set(index)"
+        >
+          <strong>{{ entry.title }}</strong>
+          <span>{{ entry.context }}</span>
+        </div>
+      } @empty {
+        @if (!loading()) {
+          <p>Nada encontrado para "{{ fields.text().value() }}".</p>
+        }
+      }
+    </div>
+  </div>
+</dialog>

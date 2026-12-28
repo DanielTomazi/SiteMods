@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build && cp dist/gaming-mods-site/browser/nao-encontrado/index.html dist/gaming-mods-site/browser/404.html",
+  "outputDirectory": "dist/gaming-mods-site/browser",
+  "trailingSlash": false,
+  "redirects": [{ "source": "/jogos", "destination": "/", "permanent": false }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/(chunk|main|polyfills|styles|worker)-([\\w-]{8})\\.(js|css)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

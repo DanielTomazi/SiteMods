@@ -1,0 +1,55 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  margin-bottom: 2rem;
+
+  .text-field {
+    flex: 0 1 24rem;
+  }
+
+  p {
+    color: var(--ink-soft);
+  }
+}
+
+section {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  font-size: 1.0625rem;
+
+  small {
+    margin-left: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 450;
+    color: var(--ink-soft);
+  }
+}
+
+ul {
+  columns: 12rem;
+  column-gap: 1.5rem;
+}
+
+li {
+  padding-block: 0.15rem;
+  color: color-mix(in oklab, var(--ink) 88%, transparent);
+  break-inside: avoid;
+}
+
+@media (max-width: 48rem) {
+  section {
+    grid-template-columns: 1fr;
+  }
+
+  ul {
+    columns: 9rem;
+  }
+}

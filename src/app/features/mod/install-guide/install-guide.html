@@ -1,0 +1,59 @@
+<ol>
+  @for (step of steps(); track step.title; let index = $index) {
+    <li [class.is-done]="isDone(step)">
+      <div class="heading">
+        <span class="number" aria-hidden="true">{{ index + 1 }}</span>
+        <h3>
+          {{ step.title }}
+          @if (step.optional) {
+            <small>opcional</small>
+          }
+        </h3>
+        <label>
+          <input
+            type="checkbox"
+            [id]="'passo-' + index"
+            [checked]="isDone(step)"
+            (change)="toggle(step)"
+          />
+          <span class="box"><gm-icon name="check" /></span>
+          Feito
+          <span class="visually-hidden">: {{ step.title }}</span>
+        </label>
+      </div>
+
+      <div class="body">
+        @for (block of step.blocks; track $index) {
+          @switch (block.kind) {
+            @case ('text') {
+              <p><gm-rich-text [text]="block.text" /></p>
+            }
+            @case ('note') {
+              <p class="note"><gm-rich-text [text]="block.text" /></p>
+            }
+            @case ('list') {
+              <ul>
+                @for (item of block.items; track $index) {
+                  <li><gm-rich-text [text]="item" /></li>
+                }
+              </ul>
+            }
+            @case ('code') {
+              <figure>
+                <figcaption>
+                  {{ block.label }}
+                  <gm-copy-button [text]="block.code" />
+                </figcaption>
+                <pre><code>{{ block.code }}</code></pre>
+              </figure>
+            }
+            @case ('command') {
+              <gm-command-builder [template]="block.command" />
+            }
+          }
+        }
+      </div>
+    </li>
+  }
+</ol>
+<p class="status" role="status">{{ status() }}</p>

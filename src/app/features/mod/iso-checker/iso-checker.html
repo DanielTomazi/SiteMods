@@ -1,0 +1,46 @@
+<h3>Confira a sua ISO</h3>
+<p>
+  Veja se o arquivo é a mesma <span class="serial">{{ serial() }}</span> usada no mod. Nada é
+  enviado.
+</p>
+
+@let current = state();
+@if (current.kind === 'reading') {
+  <div class="reading">
+    <progress [value]="current.ratio" aria-label="Leitura da ISO"></progress>
+    <span>{{ (current.ratio * 100).toFixed(0) }}%</span>
+    <button type="button" (click)="cancel()">Cancelar</button>
+  </div>
+} @else {
+  <label
+    [class.is-dragging]="dragging()"
+    (dragover)="dragOver($event)"
+    (dragleave)="dragging.set(false)"
+    (drop)="drop($event)"
+  >
+    <input type="file" id="iso-file" accept=".iso" (change)="pick($event)" />
+    <span>Escolha ou solte a ISO aqui</span>
+  </label>
+}
+
+<div role="status">
+  @switch (current.kind) {
+    @case ('match') {
+      <p class="result"><gm-icon name="check" /> É a versão certa. Pode instalar.</p>
+    }
+    @case ('mismatch') {
+      <p class="result"><gm-icon name="close" /> Não é a mesma ISO usada no mod.</p>
+      <p>Ela pode ser de outra região, estar comprimida ou já modificada. O código dela é:</p>
+      <code>{{ current.hash }}</code>
+    }
+    @case ('error') {
+      <p class="result"><gm-icon name="close" /> Não deu para ler o arquivo. Tente de novo.</p>
+    }
+  }
+</div>
+
+<details>
+  <summary>Conferir pelo Windows</summary>
+  <p>Rode <code>certutil -hashfile "sua.iso" SHA256</code>. O resultado deve ser:</p>
+  <code>{{ expected() }}</code>
+</details>

@@ -1,0 +1,15 @@
+<ul>
+  @for (shot of shots(); track shot.media; let index = $index) {
+    <li>
+      <button
+        type="button"
+        (click)="opened.set(index)"
+        [attr.aria-label]="'Ampliar: ' + shot.caption"
+      >
+        <gm-media [key]="shot.media" [alt]="shot.alt" sizes="(max-width: 700px) 100vw, 440px" />
+      </button>
+      <p>{{ shot.caption }}</p>
+    </li>
+  }
+</ul>
+<gm-lightbox [shots]="shots()" [(index)]="opened" />

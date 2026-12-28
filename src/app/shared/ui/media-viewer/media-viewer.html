@@ -1,0 +1,41 @@
+<div class="stage">
+  @for (shot of [current()]; track shot.media) {
+    <gm-media
+      [key]="shot.media"
+      [alt]="shot.alt"
+      sizes="(max-width: 1000px) 100vw, 900px"
+      priority
+      animate.enter="fade"
+    />
+  }
+  <button
+    type="button"
+    class="enlarge"
+    (click)="enlarge(index())"
+    [attr.aria-label]="'Ver em tela cheia: ' + current().caption"
+  ></button>
+  <button type="button" class="arrow" (click)="step(-1)" aria-label="Imagem anterior">
+    <gm-icon name="back" />
+  </button>
+  <button type="button" class="arrow is-next" (click)="step(1)" aria-label="Próxima imagem">
+    <gm-icon name="arrow" />
+  </button>
+  <p aria-live="polite">{{ current().caption }}</p>
+</div>
+
+<ul>
+  @for (shot of shots(); track shot.media) {
+    <li>
+      <button
+        type="button"
+        (click)="index.set($index)"
+        [attr.aria-label]="shot.caption"
+        [attr.aria-current]="$index === index()"
+      >
+        <gm-media [key]="shot.media" alt="" sizes="160px" />
+      </button>
+    </li>
+  }
+</ul>
+
+<gm-lightbox [shots]="shots()" [index]="enlarged()" (indexChange)="enlarge($event)" />

@@ -1,0 +1,6 @@
+.angular
+dist
+node_modules
+public
+package-lock.json
+*.generated.ts

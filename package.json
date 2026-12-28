@@ -1,0 +1,51 @@
+{
+  "name": "gaming-mods-site",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "ng test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "preview": "node tools/preview.mjs",
+    "content:import": "node tools/import-content.mjs"
+  },
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "packageManager": "npm@11.21.3",
+  "dependencies": {
+    "@angular/aria": "^22.3.5",
+    "@angular/cdk": "^22.3.5",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/service-worker": "^22.3.4",
+    "@angular/ssr": "^22.3.2",
+    "@fontsource-variable/mona-sans": "^6.0.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@types/node": "^22.12.0",
+    "angular-eslint": "^22.9.0",
+    "eslint": "^10.17.0",
+    "fflate": "^0.8.4",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.0.0"
+  },
+  "description": "Site dos mods do repositório GamingMods, organizados por console e por jogo."
+}

@@ -1,0 +1,100 @@
+:host {
+  position: relative;
+  display: block;
+  isolation: isolate;
+
+  --backdrop-height: 36rem;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: end;
+  padding-top: clamp(8rem, 19svh, 12rem);
+}
+
+h1 {
+  max-width: 22ch;
+  text-shadow: 0 1px 1.5rem rgb(0 0 0 / 0.55);
+}
+
+.meta {
+  margin-top: 0.75rem;
+  color: color-mix(in oklab, var(--ink) 85%, transparent);
+}
+
+.button {
+  margin-top: 1.25rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  margin-top: 3.5rem;
+}
+
+section + section {
+  margin-top: 3.5rem;
+}
+
+h2 {
+  margin-bottom: 1.25rem;
+}
+
+.note,
+.credits {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.credits a {
+  display: block;
+  width: fit-content;
+  padding-block: 0.25rem;
+}
+
+aside {
+  font-size: 0.9375rem;
+
+  > p:not(.credits) {
+    margin-bottom: 0.9rem;
+    color: color-mix(in oklab, var(--ink) 85%, transparent);
+  }
+}
+
+dl {
+  margin-top: 1.5rem;
+
+  div {
+    padding-block: 0.65rem;
+    border-top: 1px solid var(--line);
+  }
+
+  dt {
+    color: var(--ink-soft);
+  }
+
+  dd {
+    font-weight: 550;
+  }
+}
+
+@media (max-width: 62rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  header {
+    grid-template-columns: 7rem 1fr;
+    padding-top: 9rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}

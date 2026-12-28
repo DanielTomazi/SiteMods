@@ -1,0 +1,26 @@
+<div class="fields">
+  @for (field of template().fields; track $index) {
+    @let state = form[$index].path();
+    <label>
+      <span>{{ field.label }}</span>
+      <input type="text" spellcheck="false" autocomplete="off" [formField]="form[$index].path" />
+      @for (error of state.errors(); track error.kind) {
+        <small role="alert">{{ error.message }}</small>
+      } @empty {
+        @if (hint($index); as hint) {
+          <small>{{ hint }}</small>
+        }
+      }
+    </label>
+  }
+  @for (error of form().errors(); track error.kind) {
+    <small role="alert">{{ error.message }}</small>
+  }
+</div>
+
+<div class="output" [class.is-invalid]="form().invalid()">
+  <pre><code>{{ command() }}</code></pre>
+  @if (form().valid()) {
+    <gm-copy-button [text]="command()" />
+  }
+</div>

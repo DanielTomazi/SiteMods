@@ -1,0 +1,186 @@
+<gm-backdrop [image]="game().backdrop" />
+
+<div class="container">
+  <gm-breadcrumb [crumbs]="crumbs()" />
+
+  <div class="top">
+    <div class="media">
+      @if (mod().showcase === 'comparison') {
+        <gm-scene-comparison />
+      } @else {
+        <gm-media-viewer [shots]="mod().gallery" />
+      }
+    </div>
+
+    <div class="panel">
+      <h1>{{ mod().name }}</h1>
+      <p class="summary">{{ mod().summary }}</p>
+
+      <a class="button is-primary" [href]="'downloads/' + mod().download.file" download>
+        <gm-icon name="download" /> Baixar mod
+        <span class="size">{{ mod().download.bytes | fileSize }}</span>
+      </a>
+      <a
+        class="button"
+        [routerLink]="[]"
+        [queryParams]="{ aba: 'instalacao' }"
+        fragment="detalhes"
+        replaceUrl
+      >
+        Como instalar
+      </a>
+      <a
+        class="button"
+        [href]="repository.folder(game().repositoryPath)"
+        target="_blank"
+        rel="noopener"
+      >
+        Pasta do jogo no GitHub <gm-icon name="external" />
+      </a>
+
+      <dl>
+        <div>
+          <dt>Jogo</dt>
+          <dd>
+            <a [routerLink]="['/jogos', game().slug]">{{ game().shortTitle }}</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Versão do jogo</dt>
+          <dd>Americana, {{ mod().iso.serial }}</dd>
+        </div>
+        <div>
+          <dt>Testado em</dt>
+          <dd>{{ mod().runsOn }}</dd>
+        </div>
+        <div>
+          <dt>Espaço para instalar</dt>
+          <dd>{{ mod().space }}</dd>
+        </div>
+        <div>
+          <dt>Atualizado em</dt>
+          <dd>{{ mod().download.updated | date: 'dd/MM/yyyy' }}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div ngTabs id="detalhes" class="details">
+    <ul
+      ngTabList
+      aria-label="Sobre o mod"
+      [selectedTab]="tab()"
+      (selectedTabChange)="openTab($event)"
+    >
+      @for (option of tabs(); track option.id) {
+        <li ngTab [value]="option.id">{{ option.label }}</li>
+      }
+    </ul>
+
+    <div ngTabPanel value="descricao" [hidden]="tab() !== 'descricao'">
+      <ng-template ngTabContent>
+        <div class="split">
+          <div class="prose">
+            @for (paragraph of mod().description; track $index) {
+              <p>{{ paragraph }}</p>
+            }
+            @if (mod().notes; as notes) {
+              <h2>{{ notes.title }}</h2>
+              <ul>
+                @for (item of notes.items; track $index) {
+                  <li><gm-rich-text [text]="item" /></li>
+                }
+              </ul>
+            }
+          </div>
+          <div class="prose">
+            <h2>Para instalar, você precisa de</h2>
+            <ul>
+              @for (item of mod().requirements; track $index) {
+                <li><gm-rich-text [text]="item" /></li>
+              }
+            </ul>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+
+    <div ngTabPanel value="instalacao" [hidden]="tab() !== 'instalacao'">
+      <ng-template ngTabContent>
+        <div class="split">
+          <div>
+            <gm-install-guide [steps]="mod().steps" [storageKey]="game().slug + '/' + mod().slug" />
+
+            <h2>Problemas comuns</h2>
+            <gm-problem-list [problems]="mod().problems" />
+
+            <h2>Como remover</h2>
+            <p class="prose"><gm-rich-text [text]="mod().uninstall" /></p>
+          </div>
+          <div class="aside">
+            <gm-iso-checker [serial]="mod().iso.serial" [expected]="mod().iso.sha256" />
+            @if (mod().controls; as controls) {
+              <section class="controls">
+                <h3>Controles</h3>
+                <dl>
+                  @for (hint of controls; track hint.action) {
+                    <div>
+                      <dt>
+                        @for (button of hint.buttons; track button) {
+                          <gm-pad-button [name]="button" />
+                        }
+                      </dt>
+                      <dd>{{ hint.action }}</dd>
+                    </div>
+                  }
+                </dl>
+              </section>
+            }
+          </div>
+        </div>
+      </ng-template>
+    </div>
+
+    @if (mod().showcase === 'characters') {
+      <div ngTabPanel value="personagens" [hidden]="tab() !== 'personagens'">
+        <ng-template ngTabContent><gm-character-list [query]="busca() ?? ''" /></ng-template>
+      </div>
+    }
+    @if (mod().showcase === 'graffiti') {
+      <div ngTabPanel value="grafites" [hidden]="tab() !== 'grafites'">
+        <ng-template ngTabContent><gm-graffiti-catalog [query]="busca() ?? ''" /></ng-template>
+      </div>
+    }
+
+    <div ngTabPanel value="testes" [hidden]="tab() !== 'testes'">
+      <ng-template ngTabContent><gm-test-results [results]="mod().tests" /></ng-template>
+    </div>
+
+    <div ngTabPanel value="arquivos" [hidden]="tab() !== 'arquivos'">
+      <ng-template ngTabContent>
+        <p class="prose">
+          O ZIP tem {{ mod().download.files }} arquivos. Estes são os principais, dentro da pasta
+          <code>Arquivos</code>:
+        </p>
+        <dl class="files">
+          @for (file of mod().files; track file.path) {
+            <div>
+              <dt>
+                <code>{{ file.path }}</code>
+              </dt>
+              <dd>{{ file.description }}</dd>
+            </div>
+          }
+        </dl>
+        <a
+          class="button"
+          [href]="repository.folder(mod().repositoryPath)"
+          target="_blank"
+          rel="noopener"
+        >
+          Ver o código no GitHub <gm-icon name="external" />
+        </a>
+      </ng-template>
+    </div>
+  </div>
+</div>

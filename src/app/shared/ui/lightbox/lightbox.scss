@@ -1,0 +1,62 @@
+dialog {
+  width: min(94vw, 100rem);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: auto;
+  overflow: visible;
+  color: #fff;
+  background: none;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &::backdrop {
+    background: rgb(5 6 8 / 0.94);
+  }
+}
+
+figure gm-media {
+  --media-fit: contain;
+
+  height: min(80dvh, 60vw);
+}
+
+figcaption {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  font-weight: 550;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    background: rgb(255 255 255 / 0.14);
+    border-radius: var(--radius);
+
+    &:hover {
+      background: rgb(255 255 255 / 0.28);
+    }
+  }
+}
+
+.zoom {
+  animation: zoom 0.35s var(--ease-out);
+}
+
+@keyframes zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}

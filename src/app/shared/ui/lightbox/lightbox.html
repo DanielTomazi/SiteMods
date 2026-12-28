@@ -1,0 +1,38 @@
+<!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #dialog
+  aria-label="Imagem ampliada"
+  (click)="closeOnBackdrop($event)"
+  (close)="index.set(null)"
+  (keydown.arrowleft)="step(-1)"
+  (keydown.arrowright)="step(1)"
+>
+  @if (current(); as shot) {
+    <figure>
+      @for (image of [shot]; track image.media) {
+        <gm-media
+          [key]="image.media"
+          [alt]="image.alt"
+          [style.max-height.px]="maxHeight()"
+          animate.enter="zoom"
+        />
+      }
+      <figcaption>
+        <span>{{ shot.caption }}</span>
+        <span class="controls">
+          @if (shots().length > 1) {
+            <button type="button" (click)="step(-1)" aria-label="Imagem anterior">
+              <gm-icon name="back" />
+            </button>
+            <button type="button" (click)="step(1)" aria-label="Próxima imagem">
+              <gm-icon name="arrow" />
+            </button>
+          }
+          <button type="button" (click)="index.set(null)" aria-label="Fechar">
+            <gm-icon name="close" />
+          </button>
+        </span>
+      </figcaption>
+    </figure>
+  }
+</dialog>

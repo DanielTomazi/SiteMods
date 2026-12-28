@@ -1,0 +1,55 @@
+:host {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  display: block;
+  height: var(--backdrop-height, 38rem);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 35%, rgb(0 0 0 / 0.55) 68%, transparent);
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background:
+      linear-gradient(to bottom, rgb(13 14 18 / 0.6), transparent 9rem),
+      linear-gradient(to right, rgb(13 14 18 / 0.88), rgb(13 14 18 / 0.45) 45%, transparent 75%);
+  }
+}
+
+gm-media {
+  position: absolute;
+  inset: 0;
+  filter: blur(var(--backdrop-blur, 0));
+  opacity: var(--backdrop-opacity, 1);
+
+  /* Esconde a borda clara que o desfoque cria. */
+  scale: var(--backdrop-scale, 1);
+
+  --media-position: 50% 22%;
+}
+
+.fade-in {
+  animation: fade 0.7s ease-out;
+}
+
+.fade-out {
+  animation: fade 0.7s ease-in reverse forwards;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 48rem) {
+  :host::after {
+    background: linear-gradient(to bottom, rgb(13 14 18 / 0.6), rgb(13 14 18 / 0.35));
+  }
+
+  gm-media {
+    --media-position: 74% 22%;
+  }
+}

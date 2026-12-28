@@ -1,0 +1,58 @@
+<gm-backdrop [image]="game().backdrop" />
+
+<div class="container">
+  <header>
+    <gm-cover [game]="game()" [alt]="'Capa de ' + game().title" priority />
+    <div>
+      <gm-breadcrumb [crumbs]="crumbs()" />
+      <h1>{{ game().title }}</h1>
+      <p class="meta">{{ console().name }}, {{ game().year }}</p>
+      <a
+        class="button"
+        [href]="repository.folder(game().repositoryPath)"
+        target="_blank"
+        rel="noopener"
+      >
+        Ver no GitHub <gm-icon name="external" />
+      </a>
+    </div>
+  </header>
+
+  <div class="columns">
+    <div>
+      <section aria-labelledby="mods">
+        <h2 id="mods">Mods</h2>
+        <gm-mod-list [gameSlug]="game().slug" [mods]="game().mods" />
+      </section>
+
+      <section aria-labelledby="telas">
+        <h2 id="telas">Telas do jogo</h2>
+        <gm-gallery [shots]="game().screens" />
+        @if (game().screensNote; as note) {
+          <p class="note">{{ note }}</p>
+        }
+      </section>
+    </div>
+
+    <aside aria-labelledby="sobre-o-jogo">
+      <h2 id="sobre-o-jogo">Sobre o jogo</h2>
+      @for (paragraph of game().about; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+      <dl>
+        @for (fact of game().facts; track fact.label) {
+          <div>
+            <dt>{{ fact.label }}</dt>
+            <dd>{{ fact.value }}</dd>
+          </div>
+        }
+      </dl>
+      <p class="credits">
+        {{ game().rights }}
+        @for (credit of game().credits; track credit.url) {
+          <a [href]="credit.url" target="_blank" rel="noopener">{{ credit.label }}</a>
+        }
+      </p>
+    </aside>
+  </div>
+</div>

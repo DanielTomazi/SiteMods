@@ -1,0 +1,81 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background: #07080a;
+  border-radius: var(--radius);
+}
+
+gm-media {
+  position: absolute;
+  inset: 0;
+}
+
+.after {
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.tag {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgb(7 8 10 / 0.8);
+  border-radius: 0.25rem;
+
+  &.is-after {
+    right: 1rem;
+    left: auto;
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+}
+
+.handle {
+  position: absolute;
+  inset-block: 0;
+  left: var(--split);
+  width: 4px;
+  margin-left: -2px;
+  pointer-events: none;
+  background: #fff;
+
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3.25rem;
+    max-width: none;
+    background: #fff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  path {
+    fill: none;
+    stroke: #07080a;
+    stroke-width: 4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+  touch-action: pan-y;
+}
+
+:host:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}

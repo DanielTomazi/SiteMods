@@ -1,0 +1,23 @@
+:root {
+  --ground: #0d0e12;
+  --ground-deep: #07080a;
+  --surface: #16181e;
+  --surface-2: #20232b;
+  --surface-3: #2c303a;
+  --ink: #eef0f4;
+  --ink-soft: #a5abb8;
+  --line: rgb(255 255 255 / 0.1);
+
+  --font: 'Mona Sans Variable', system-ui, sans-serif;
+  --font-code: ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --gutter: clamp(1.125rem, 4vw, 3.5rem);
+  --content: 82rem;
+  --header: 4.25rem;
+  --radius: 0.625rem;
+  --radius-small: 0.4rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+}

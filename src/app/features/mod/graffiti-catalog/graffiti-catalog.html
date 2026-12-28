@@ -1,0 +1,42 @@
+<div class="toolbar">
+  <label class="text-field">
+    <gm-icon name="search" />
+    <input
+      id="graffiti-search"
+      type="search"
+      placeholder="Nome do grafite"
+      aria-label="Filtrar grafites"
+      autocomplete="off"
+      [value]="text()"
+      (input)="type($event)"
+    />
+  </label>
+  <div class="styles" role="group" aria-label="Tipo">
+    <button type="button" [attr.aria-pressed]="!style()" (click)="style.set(null)">Todos</button>
+    @for (name of styles; track name) {
+      <button type="button" [attr.aria-pressed]="style() === name" (click)="style.set(name)">
+        {{ name }}
+      </button>
+    }
+  </div>
+</div>
+
+<ul>
+  @for (piece of pieces(); track piece.id; let index = $index) {
+    <li>
+      <button
+        type="button"
+        (click)="opened.set(index)"
+        [attr.aria-label]="'Ampliar: ' + piece.name"
+      >
+        <gm-media [key]="piece.media" [alt]="piece.description" sizes="300px" />
+      </button>
+      <strong>{{ piece.name }}</strong>
+      <span>{{ piece.style }}</span>
+    </li>
+  } @empty {
+    <li>Nenhum grafite encontrado.</li>
+  }
+</ul>
+
+<gm-lightbox [shots]="shots()" [(index)]="opened" />

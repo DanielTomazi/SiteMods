@@ -1,0 +1,30 @@
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--ground-deep);
+  border-radius: var(--radius);
+}
+
+gm-media {
+  aspect-ratio: 16 / 9;
+  transition: transform 0.6s var(--ease-out);
+
+  button:hover & {
+    transform: scale(1.03);
+  }
+}
+
+p {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}

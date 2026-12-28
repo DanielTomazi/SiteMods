@@ -1,0 +1,26 @@
+/* A página é sempre escura e neutra. Cada jogo muda só a cor de destaque. */
+@mixin accent($accent, $on-accent) {
+  --accent: #{$accent};
+  --on-accent: #{$on-accent};
+}
+
+:root,
+[data-theme='neutral'] {
+  @include accent(#eef0f4, #0d0e12);
+}
+
+[data-theme='bully'] {
+  @include accent(#f7bd3d, #1d1403);
+}
+
+[data-theme='getting-up'] {
+  @include accent(#ff8544, #220c01);
+}
+
+[data-theme='harry-potter'] {
+  @include accent(#e9b765, #221503);
+}
+
+[data-theme='yu-gi-oh-gx'] {
+  @include accent(#ff6a5e, #270503);
+}
