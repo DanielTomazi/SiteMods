@@ -8,7 +8,7 @@
   (keydown.arrowright)="step(1)"
 >
   @if (current(); as shot) {
-    <figure>
+    <figure [class.has-wall]="wall()">
       @for (image of [shot]; track image.media) {
         <gm-media
           [key]="image.media"

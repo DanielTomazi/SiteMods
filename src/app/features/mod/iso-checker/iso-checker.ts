@@ -19,6 +19,7 @@ type State =
 export class IsoChecker {
   readonly serial = input.required<string>();
   readonly expected = input.required<string>();
+  readonly note = input<string>();
 
   protected readonly state = signal<State>({ kind: 'idle' });
   protected readonly dragging = signal(false);

@@ -1,5 +1,5 @@
-import { Component, computed, signal } from '@angular/core';
-import { COMPARISONS } from '@content/games/harry-potter/comparisons';
+import { Component, computed, input, linkedSignal, signal } from '@angular/core';
+import type { Comparison } from '@content/models';
 import { CompareSlider } from '@shared/ui/compare-slider/compare-slider';
 import { Media } from '@shared/ui/media/media';
 
@@ -22,7 +22,7 @@ import { Media } from '@shared/ui/media/media';
       }
     </div>
     <ul>
-      @for (scene of scenes; track scene.id) {
+      @for (scene of comparison().scenes; track scene.id) {
         <li>
           <button
             type="button"
@@ -36,14 +36,15 @@ import { Media } from '@shared/ui/media/media';
       }
     </ul>
     <p>
-      <strong>{{ current().name }}.</strong> Os dois lados estão na mesma resolução, em 6x.
+      <strong>{{ current().name }}.</strong> {{ comparison().note }}
     </p>
   `,
   styleUrl: './scene-comparison.scss',
 })
 export class SceneComparison {
-  protected readonly scenes = COMPARISONS;
-  protected readonly index = signal(COMPARISONS.findIndex(({ id }) => id === 'dormitorio'));
-  protected readonly current = computed(() => COMPARISONS[this.index()]);
+  readonly comparison = input.required<Comparison>();
+
+  protected readonly index = linkedSignal({ source: this.comparison, computation: () => 0 });
+  protected readonly current = computed(() => this.comparison().scenes[this.index()]);
   protected readonly position = signal(50);
 }

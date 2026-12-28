@@ -3,6 +3,9 @@
   Veja se o arquivo é a mesma <span class="serial">{{ serial() }}</span> usada no mod. Nada é
   enviado.
 </p>
+@if (note(); as note) {
+  <p class="hint">{{ note }}</p>
+}
 
 @let current = state();
 @if (current.kind === 'reading') {

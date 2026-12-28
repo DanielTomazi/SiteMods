@@ -2,6 +2,7 @@ import {
   Component,
   ElementRef,
   afterRenderEffect,
+  booleanAttribute,
   computed,
   input,
   model,
@@ -23,6 +24,8 @@ const MAX_ZOOM = 1.75;
 })
 export class Lightbox {
   readonly shots = input.required<readonly Shot[]>();
+  /** Põe um fundo de parede atrás de desenhos com transparência. */
+  readonly wall = input(false, { transform: booleanAttribute });
   readonly index = model.required<number | null>();
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');

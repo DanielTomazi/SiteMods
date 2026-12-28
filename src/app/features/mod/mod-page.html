@@ -5,8 +5,8 @@
 
   <div class="top">
     <div class="media">
-      @if (mod().showcase === 'comparison') {
-        <gm-scene-comparison />
+      @if (mod().comparison; as comparison) {
+        <gm-scene-comparison [comparison]="comparison" />
       } @else {
         <gm-media-viewer [shots]="mod().gallery" />
       }
@@ -102,6 +102,12 @@
             </ul>
           </div>
         </div>
+        @if (mod().comparison && mod().gallery.length) {
+          <section class="more">
+            <h2>Mais imagens</h2>
+            <gm-gallery [shots]="mod().gallery" />
+          </section>
+        }
       </ng-template>
     </div>
 
@@ -118,7 +124,11 @@
             <p class="prose"><gm-rich-text [text]="mod().uninstall" /></p>
           </div>
           <div class="aside">
-            <gm-iso-checker [serial]="mod().iso.serial" [expected]="mod().iso.sha256" />
+            <gm-iso-checker
+              [serial]="mod().iso.serial"
+              [expected]="mod().iso.sha256"
+              [note]="mod().iso.note"
+            />
             @if (mod().controls; as controls) {
               <section class="controls">
                 <h3>Controles</h3>

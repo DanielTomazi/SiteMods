@@ -44,15 +44,15 @@ li {
   button {
     display: block;
     width: 100%;
-    padding: 1rem;
+    padding: 0.75rem;
     margin-bottom: 0.6rem;
     cursor: zoom-in;
-    background: var(--surface);
+    background: var(--wall);
     border-radius: var(--radius);
     transition: background-color 0.2s;
 
     &:hover {
-      background: var(--surface-3);
+      background: color-mix(in oklab, var(--wall), #ffffff 12%);
     }
   }
 
@@ -70,15 +70,11 @@ li {
 gm-media {
   --media-fit: contain;
 
-  height: 9rem;
+  aspect-ratio: 2;
 }
 
 @media (max-width: 40rem) {
   ul {
     grid-template-columns: 1fr 1fr;
-  }
-
-  gm-media {
-    height: 6rem;
   }
 }

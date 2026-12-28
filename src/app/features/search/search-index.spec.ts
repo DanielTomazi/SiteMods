@@ -8,13 +8,13 @@ describe('SearchIndex', () => {
       .map((entry) => entry.title);
 
   it('ignora acentos e maiúsculas', () => {
-    expect(titles('GRAFICOS')[0]).toBe('Gráficos HD');
-    expect(titles('onca')).toContain('Onça-pintada');
+    expect(titles('GRAFICOS HD')[0]).toBe('Gráficos HD');
+    expect(titles('fenix')).toContain('Fênix SFC');
   });
 
   it('encontra personagens e grafites', () => {
     expect(titles('peabody')).toContain('Miss Peabody');
-    expect(titles('lava')).toContain('Lava');
+    expect(titles('magma')).toContain('Magma');
   });
 
   it('põe o jogo antes dos personagens', () => {
@@ -22,6 +22,6 @@ describe('SearchIndex', () => {
   });
 
   it('sem texto, sugere jogos e mods', () => {
-    expect(titles('')).toHaveLength(7);
+    expect(titles('')).toHaveLength(9);
   });
 });

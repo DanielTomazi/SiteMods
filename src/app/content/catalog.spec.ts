@@ -35,7 +35,7 @@ describe('catálogo', () => {
     expect(CHARACTERS).toHaveLength(234);
     expect(GROUPS).toHaveLength(17);
     expect(CHARACTERS.filter((character) => character.media)).toHaveLength(5);
-    expect(PIECE_STYLES.flatMap((style) => style.pieces)).toHaveLength(39);
+    expect(PIECE_STYLES.flatMap((style) => style.pieces)).toHaveLength(87);
   });
 });
 

@@ -24,6 +24,9 @@ const GAME_LOADERS: Record<GameSlug, () => Promise<{ DETAILS: GameDetails }>> = 
 
 const MOD_LOADERS: Record<string, () => Promise<{ DETAILS: ModDetails }>> = {
   'getting-up/grafites-novos': () => import('./games/getting-up/mods/grafites-novos'),
+  'getting-up/dez-grafites-por-fase': () => import('./games/getting-up/mods/dez-grafites-por-fase'),
+  'getting-up/graficos-remasterizados': () =>
+    import('./games/getting-up/mods/graficos-remasterizados'),
   'harry-potter/graficos-hd': () => import('./games/harry-potter/mods/graficos-hd'),
   'bully/menu-de-personagens': () => import('./games/bully/mods/menu-de-personagens'),
 };

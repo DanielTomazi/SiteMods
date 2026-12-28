@@ -306,386 +306,919 @@ export const MEDIA = {
       960
     ]
   },
-  "getting-up/grafites-novos/freeform/lata-rei": {
-    "width": 207,
-    "height": 223,
-    "widths": [
-      207
-    ]
-  },
-  "getting-up/grafites-novos/freeform/caveira-coroada": {
-    "width": 150,
-    "height": 224,
-    "widths": [
-      150
-    ]
-  },
-  "getting-up/grafites-novos/freeform/assinatura-coroa": {
-    "width": 273,
-    "height": 137,
-    "widths": [
-      273
-    ]
-  },
-  "getting-up/grafites-novos/freeform/polvo": {
-    "width": 218,
-    "height": 202,
-    "widths": [
-      218
-    ]
-  },
-  "getting-up/grafites-novos/freeform/never-sleep": {
-    "width": 274,
-    "height": 131,
-    "widths": [
-      274
-    ]
-  },
-  "getting-up/grafites-novos/freeform/assinatura-riscada": {
-    "width": 281,
-    "height": 138,
-    "widths": [
-      281
-    ]
-  },
-  "getting-up/grafites-novos/freeform/boombox": {
-    "width": 286,
-    "height": 138,
-    "widths": [
-      286
-    ]
-  },
-  "getting-up/grafites-novos/freeform/disco-voador": {
-    "width": 211,
-    "height": 206,
-    "widths": [
-      211
-    ]
-  },
-  "getting-up/grafites-novos/freeform/king-can": {
-    "width": 285,
-    "height": 380,
-    "widths": [
-      285
-    ]
-  },
-  "getting-up/grafites-novos/freeform/they-watch": {
-    "width": 285,
-    "height": 380,
-    "widths": [
-      285
-    ]
-  },
-  "getting-up/grafites-novos/freeform/last-train": {
-    "width": 285,
-    "height": 380,
-    "widths": [
-      285
-    ]
-  },
-  "getting-up/grafites-novos/freeform/paint-never-dies": {
-    "width": 285,
-    "height": 380,
-    "widths": [
-      285
-    ]
-  },
-  "getting-up/grafites-novos/pecas/throw-up-chiclete": {
-    "width": 512,
-    "height": 256,
+  "getting-up/graficos-remasterizados/telhado-antes": {
+    "width": 960,
+    "height": 490,
     "widths": [
       480,
-      512
+      960
     ]
   },
-  "getting-up/grafites-novos/pecas/throw-up-sfc-cromado": {
-    "width": 512,
-    "height": 256,
+  "getting-up/graficos-remasterizados/telhado-depois": {
+    "width": 960,
+    "height": 490,
     "widths": [
       480,
-      512
+      960
     ]
   },
-  "getting-up/grafites-novos/pecas/throw-up-gosma": {
-    "width": 512,
-    "height": 256,
+  "getting-up/graficos-remasterizados/detalhe-parede-antes": {
+    "width": 960,
+    "height": 490,
     "widths": [
       480,
-      512
+      960
     ]
   },
-  "getting-up/grafites-novos/pecas/throw-up-rosquinha": {
-    "width": 512,
-    "height": 256,
+  "getting-up/graficos-remasterizados/detalhe-parede-depois": {
+    "width": 960,
+    "height": 490,
     "widths": [
       480,
-      512
+      960
     ]
   },
-  "getting-up/grafites-novos/pecas/throw-up-gelo": {
-    "width": 512,
-    "height": 256,
+  "getting-up/graficos-remasterizados/patio-antes": {
+    "width": 960,
+    "height": 490,
     "widths": [
       480,
-      512
+      960
     ]
   },
-  "getting-up/grafites-novos/pecas/throw-up-free-baloes": {
-    "width": 512,
-    "height": 256,
+  "getting-up/graficos-remasterizados/patio-depois": {
+    "width": 960,
+    "height": 490,
     "widths": [
       480,
-      512
+      960
     ]
   },
-  "getting-up/grafites-novos/pecas/throw-up-palmeiras": {
-    "width": 512,
-    "height": 256,
+  "getting-up/graficos-remasterizados/detalhe-muro-antes": {
+    "width": 960,
+    "height": 490,
     "widths": [
       480,
-      512
+      960
     ]
   },
-  "getting-up/grafites-novos/pecas/wildstyle-setas": {
-    "width": 512,
-    "height": 256,
+  "getting-up/graficos-remasterizados/detalhe-muro-depois": {
+    "width": 960,
+    "height": 490,
     "widths": [
       480,
-      512
+      960
     ]
   },
-  "getting-up/grafites-novos/pecas/wildstyle-lava": {
-    "width": 512,
-    "height": 256,
+  "getting-up/graficos-remasterizados/passarela-antes": {
+    "width": 960,
+    "height": 490,
     "widths": [
       480,
-      512
+      960
     ]
   },
-  "getting-up/grafites-novos/pecas/wildstyle-selva": {
-    "width": 512,
-    "height": 256,
+  "getting-up/graficos-remasterizados/passarela-depois": {
+    "width": 960,
+    "height": 490,
     "widths": [
       480,
-      512
-    ]
-  },
-  "getting-up/grafites-novos/pecas/wildstyle-neon": {
-    "width": 512,
-    "height": 256,
-    "widths": [
-      480,
-      512
-    ]
-  },
-  "getting-up/grafites-novos/pecas/wildstyle-free-cristal": {
-    "width": 512,
-    "height": 256,
-    "widths": [
-      480,
-      512
-    ]
-  },
-  "getting-up/grafites-novos/pecas/wildstyle-copacabana": {
-    "width": 512,
-    "height": 256,
-    "widths": [
-      480,
-      512
-    ]
-  },
-  "getting-up/grafites-novos/pecas/mural-metro-dragao": {
-    "width": 512,
-    "height": 256,
-    "widths": [
-      480,
-      512
+      960
     ]
   },
   "getting-up/grafites-novos/pecas/mural-astronauta": {
-    "width": 512,
-    "height": 256,
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-daniel-tomazi-01-daniel-manhattan": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-daniel-tomazi-02-tomazi-roma": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-daniel-tomazi-03-daniel-tomazi-metro": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-daniel-tomazi-04-tomazi-venezia": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-daniel-tomazi-05-daniel-lobo": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-daniel-tomazi-06-tomazi-italia": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-daniel-tomazi-07-daniel-noite": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-daniel-tomazi-08-tomazi-lupo": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-daniel-tomazi-09-daniel-olhar": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-daniel-tomazi-10-daniel-tomazi-ny": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-daniel-tomazi-11-tomazi-tricolore": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-dragao": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-getting-up-01-trane-tina": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-getting-up-02-trane-kry-1": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-getting-up-03-gabe-toy": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-getting-up-04-sfc-rolo": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-getting-up-05-trane-cck": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-getting-up-06-trane-white-mike": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-getting-up-07-fenix-sfc": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-getting-up-08-trane-metro": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-getting-up-09-trane-parkour": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/mural-getting-up-10-sung-lies": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
     ]
   },
   "getting-up/grafites-novos/pecas/mural-gorila-rei": {
-    "width": 512,
-    "height": 256,
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
     ]
   },
-  "getting-up/grafites-novos/pecas/mural-onca": {
-    "width": 512,
-    "height": 256,
+  "getting-up/grafites-novos/pecas/mural-pantera-sfc": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
     ]
   },
-  "getting-up/grafites-novos/pecas/mural-baleia": {
-    "width": 512,
-    "height": 256,
+  "getting-up/grafites-novos/pecas/mural-trane": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
     ]
   },
-  "getting-up/grafites-novos/pecas/mural-robo-boombox": {
-    "width": 512,
-    "height": 256,
+  "getting-up/grafites-novos/pecas/roll-up-bateria": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
     ]
   },
-  "getting-up/grafites-novos/pecas/roll-up-monstrinhos": {
-    "width": 512,
-    "height": 256,
+  "getting-up/grafites-novos/pecas/roll-up-daniel-tomazi-01-daniel-rolo": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-daniel-tomazi-02-tomazi-italia": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-daniel-tomazi-03-daniel-brooklyn": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-daniel-tomazi-04-tomazi-louros": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-daniel-tomazi-05-daniel-tomazi-lima": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-daniel-tomazi-06-tomazi-louros": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-daniel-tomazi-07-daniel-liberty": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-daniel-tomazi-08-tomazi-coliseu": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-daniel-tomazi-09-daniel-lobo": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-daniel-tomazi-10-daniel-tomazi": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-getting-up-01-trane": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-getting-up-02-still-free": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-getting-up-03-sfc": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-getting-up-04-no-cck": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-getting-up-05-sung-out": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-getting-up-06-new-radius": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-getting-up-07-trane-rolo": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-getting-up-08-sfc-raio": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-getting-up-09-all-city": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-getting-up-10-still-free-crew": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/roll-up-new-radius": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
     ]
   },
   "getting-up/grafites-novos/pecas/roll-up-still-free": {
-    "width": 512,
-    "height": 256,
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
     ]
   },
-  "getting-up/grafites-novos/pecas/roll-up-a-rua-e-nossa": {
-    "width": 512,
-    "height": 256,
+  "getting-up/grafites-novos/pecas/throw-up-free-arame": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
     ]
   },
-  "getting-up/grafites-novos/pecas/roll-up-lata": {
-    "width": 512,
-    "height": 256,
+  "getting-up/grafites-novos/pecas/throw-up-free-colagem": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
     ]
   },
-  "getting-up/grafites-novos/pecas/lambe-lambe-make-noise": {
-    "width": 512,
-    "height": 256,
+  "getting-up/grafites-novos/pecas/throw-up-getting-up-01-palmeiras": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
     ]
   },
-  "getting-up/grafites-novos/pecas/lambe-lambe-pombo-general": {
-    "width": 512,
-    "height": 256,
+  "getting-up/grafites-novos/pecas/throw-up-getting-up-02-palmeiras-mundial": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
     ]
   },
-  "getting-up/grafites-novos/pecas/lambe-lambe-procurado": {
-    "width": 512,
-    "height": 256,
+  "getting-up/grafites-novos/pecas/throw-up-getting-up-03-corinthians": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
     ]
   },
-  "getting-up/grafites-novos/pecas/lambe-lambe-turn-it-off": {
-    "width": 512,
-    "height": 256,
+  "getting-up/grafites-novos/pecas/throw-up-getting-up-04-corinthians-conta": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      512
+      600
     ]
   },
-  "getting-up/grafites-novos/lava": {
-    "width": 1600,
-    "height": 875,
+  "getting-up/grafites-novos/pecas/throw-up-getting-up-05-sao-paulo": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      960,
-      1600
+      600
     ]
   },
-  "getting-up/grafites-novos/copacabana": {
-    "width": 1600,
-    "height": 892,
+  "getting-up/grafites-novos/pecas/throw-up-getting-up-06-sao-paulo-vhs": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      960,
-      1600
+      600
     ]
   },
-  "getting-up/grafites-novos/procurado": {
-    "width": 1600,
-    "height": 823,
+  "getting-up/grafites-novos/pecas/throw-up-getting-up-07-santos": {
+    "width": 600,
+    "height": 300,
     "widths": [
       480,
-      960,
-      1600
+      600
     ]
   },
-  "getting-up/grafites-novos/blackbook-murais": {
+  "getting-up/grafites-novos/pecas/throw-up-getting-up-08-santos-peixe-frito": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/throw-up-sfc-cromado": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-bolhas": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-daniel-tomazi-01-daniel-gelo": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-daniel-tomazi-02-tomazi-tricolore": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-daniel-tomazi-03-daniel-neon": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-daniel-tomazi-04-tomazi-oro": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-daniel-tomazi-05-daniel-glitch": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-daniel-tomazi-06-tomazi-onda": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-daniel-tomazi-07-daniel-fogo": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-daniel-tomazi-08-tomazi-gotico": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-daniel-tomazi-09-daniel-cobre": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-daniel-tomazi-10-daniel-tomazi": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-doce": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-espinhos": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-gelo": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-getting-up-01-trane-acido": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-getting-up-02-sfc-chamas": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-getting-up-03-free-metal": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-getting-up-04-trane-cobalto": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-getting-up-05-sfc-coroa": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-getting-up-06-trane-rubro": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-getting-up-07-still-free": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-getting-up-08-sfc-cobre": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-getting-up-09-trane-pixel": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-getting-up-10-free-arame": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-magma": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-mutante": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/pecas/wildstyle-synthwave": {
+    "width": 600,
+    "height": 300,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "getting-up/grafites-novos/no-jogo/mural-astronauta": {
     "width": 1280,
-    "height": 345,
+    "height": 726,
     "widths": [
       480,
       960,
       1280
     ]
   },
-  "getting-up/grafites-novos/blackbook-roll-ups": {
+  "getting-up/grafites-novos/no-jogo/mural-daniel-lobo": {
     "width": 1280,
-    "height": 345,
+    "height": 710,
     "widths": [
       480,
       960,
       1280
     ]
   },
-  "getting-up/grafites-novos/blackbook-throw-ups": {
-    "width": 1600,
-    "height": 345,
+  "getting-up/grafites-novos/no-jogo/mural-fenix-sfc": {
+    "width": 1280,
+    "height": 703,
     "widths": [
       480,
       960,
-      1600
+      1280
     ]
   },
-  "getting-up/grafites-novos/blackbook-wildstyle": {
-    "width": 1600,
-    "height": 345,
+  "getting-up/grafites-novos/no-jogo/mural-gorila-rei": {
+    "width": 1280,
+    "height": 654,
     "widths": [
       480,
       960,
-      1600
+      1280
+    ]
+  },
+  "getting-up/grafites-novos/no-jogo/mural-tomazi-tricolor": {
+    "width": 1280,
+    "height": 702,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "getting-up/grafites-novos/no-jogo/wildstyle-daniel-tomazi": {
+    "width": 1280,
+    "height": 689,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "getting-up/grafites-novos/no-jogo/wildstyle-magma": {
+    "width": 1280,
+    "height": 686,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "getting-up/grafites-novos/no-jogo/wildstyle-sfc-coroa": {
+    "width": 1280,
+    "height": 616,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "getting-up/grafites-novos/no-jogo/wildstyle-synthwave": {
+    "width": 1280,
+    "height": 696,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "getting-up/grafites-novos/no-jogo/wildstyle-trane-acido": {
+    "width": 1280,
+    "height": 624,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "getting-up/dez-grafites-por-fase/dez-grafites-no-jogo": {
+    "width": 1286,
+    "height": 1724,
+    "widths": [
+      480,
+      960,
+      1286
+    ]
+  },
+  "getting-up/dez-grafites-por-fase/pagina-1": {
+    "width": 1050,
+    "height": 591,
+    "widths": [
+      480,
+      960,
+      1050
+    ]
+  },
+  "getting-up/dez-grafites-por-fase/pagina-2": {
+    "width": 1050,
+    "height": 591,
+    "widths": [
+      480,
+      960,
+      1050
+    ]
+  },
+  "getting-up/dez-grafites-por-fase/pagina-3": {
+    "width": 1050,
+    "height": 591,
+    "widths": [
+      480,
+      960,
+      1050
+    ]
+  },
+  "getting-up/graficos-remasterizados/tela-cheia": {
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      960,
+      1600,
+      1920
     ]
   },
   "bully/menu-de-personagens/gary": {
-    "width": 915,
-    "height": 514,
-    "widths": [
-      480,
-      915
-    ]
-  },
-  "bully/menu-de-personagens/peanut": {
-    "width": 915,
-    "height": 514,
-    "widths": [
-      480,
-      915
-    ]
-  },
-  "bully/menu-de-personagens/mumia": {
     "width": 915,
     "height": 514,
     "widths": [
@@ -710,6 +1243,22 @@ export const MEDIA = {
     ]
   },
   "bully/menu-de-personagens/menu-pitbull": {
+    "width": 915,
+    "height": 514,
+    "widths": [
+      480,
+      915
+    ]
+  },
+  "bully/menu-de-personagens/mumia": {
+    "width": 915,
+    "height": 514,
+    "widths": [
+      480,
+      915
+    ]
+  },
+  "bully/menu-de-personagens/peanut": {
     "width": 915,
     "height": 514,
     "widths": [

@@ -4,46 +4,62 @@ import { DOWNLOAD_STEP, PYTHON_PROBLEM, REPLACE_ISO_STEP } from '../../shared-st
 export const DETAILS: ModDetails = {
   showcase: 'graffiti',
   description: [
-    'O blackbook do Trane ganhou 27 Pieces, os grafites principais das missões, e 12 artes de Freeform. Eles entram no fim de cada lista, em todas as fases, e os Pieces ficam liberados desde a missão 1.',
+    'O blackbook do Trane ganhou 87 Pieces, os grafites principais das missões: 11 Throw-ups, 27 Wildstyles, 26 Murais e 23 Roll-ups. Eles entram no fim de cada lista, em todas as fases, e ficam liberados desde a missão 1.',
+    'Na parede, os novos ocupam a mesma área dos originais, na versão normal e na grande (Go Big).',
     'Copiar só as texturas para a ISO não funciona: cada grafite também precisa entrar no blackbook, no índice de arquivos e na lista de cada fase. O script faz essa parte.',
   ],
   runsOn: 'PCSX2',
   space: '2,1 GB livres',
   gallery: [
     {
-      media: 'getting-up/grafites-novos/copacabana',
-      caption: 'Copacabana, pintado em uma fase',
-      alt: 'Grafite Copacabana em uma parede de tijolos',
+      media: 'getting-up/grafites-novos/no-jogo/wildstyle-magma',
+      caption: 'Magma',
+      alt: 'Grafite Magma pintado em uma parede do jogo',
     },
     {
-      media: 'getting-up/grafites-novos/lava',
-      caption: 'Lava, pintado em uma fase',
-      alt: 'Grafite Lava em uma parede de tijolos',
+      media: 'getting-up/grafites-novos/no-jogo/mural-daniel-lobo',
+      caption: 'Daniel lobo',
+      alt: 'Grafite Daniel lobo pintado em uma parede do jogo',
     },
     {
-      media: 'getting-up/grafites-novos/procurado',
-      caption: 'WANTED TRANE, colado em um muro',
-      alt: 'Cartaz de procurado do Trane em um muro do jogo',
+      media: 'getting-up/grafites-novos/no-jogo/mural-gorila-rei',
+      caption: 'Gorila rei',
+      alt: 'Grafite Gorila rei pintado em uma parede do jogo',
     },
     {
-      media: 'getting-up/grafites-novos/blackbook-murais',
-      caption: 'Murais no blackbook',
-      alt: 'Quatro páginas do blackbook com os murais novos',
+      media: 'getting-up/grafites-novos/no-jogo/wildstyle-sfc-coroa',
+      caption: 'SFC coroa',
+      alt: 'Grafite SFC coroa pintado em uma parede do jogo',
     },
     {
-      media: 'getting-up/grafites-novos/blackbook-throw-ups',
-      caption: 'Throw-ups no blackbook',
-      alt: 'Cinco páginas do blackbook com os throw-ups novos',
+      media: 'getting-up/grafites-novos/no-jogo/mural-fenix-sfc',
+      caption: 'Fênix SFC',
+      alt: 'Grafite Fênix SFC pintado em uma parede do jogo',
     },
     {
-      media: 'getting-up/grafites-novos/blackbook-wildstyle',
-      caption: 'Wildstyle no blackbook',
-      alt: 'Cinco páginas do blackbook com os wildstyles novos',
+      media: 'getting-up/grafites-novos/no-jogo/mural-tomazi-tricolor',
+      caption: 'Tomazi tricolor',
+      alt: 'Grafite Tomazi tricolor pintado em uma parede do jogo',
     },
     {
-      media: 'getting-up/grafites-novos/blackbook-roll-ups',
-      caption: 'Roll-ups no blackbook',
-      alt: 'Quatro páginas do blackbook com os roll-ups novos',
+      media: 'getting-up/grafites-novos/no-jogo/wildstyle-synthwave',
+      caption: 'Synthwave',
+      alt: 'Grafite Synthwave pintado em uma parede do jogo',
+    },
+    {
+      media: 'getting-up/grafites-novos/no-jogo/wildstyle-daniel-tomazi',
+      caption: 'Daniel Tomazi',
+      alt: 'Grafite Daniel Tomazi pintado em uma parede do jogo',
+    },
+    {
+      media: 'getting-up/grafites-novos/no-jogo/mural-astronauta',
+      caption: 'Astronauta',
+      alt: 'Grafite Astronauta pintado em uma parede do jogo',
+    },
+    {
+      media: 'getting-up/grafites-novos/no-jogo/wildstyle-trane-acido',
+      caption: 'Trane ácido',
+      alt: 'Grafite Trane ácido pintado em uma parede do jogo',
     },
   ],
   requirements: [
@@ -53,16 +69,20 @@ export const DETAILS: ModDetails = {
   ],
   tests: [
     {
-      subject: 'Grafites novos aparecem e podem ser equipados no blackbook',
+      subject: 'Texturas gravadas na ISO e listas das 47 fases',
       status: 'passed',
-      detail: 'Nos 5 tipos de Piece e no spray do Freeform, no PCSX2',
+      detail: 'Conferido por script',
     },
     {
-      subject: 'Pintar em uma fase',
-      status: 'partial',
-      detail: 'Com Lava, Copacabana e Procurado, no PCSX2',
+      subject: 'Abrir o blackbook e equipar os grafites',
+      status: 'passed',
+      detail: 'No PCSX2',
     },
-    { subject: 'Pôsteres do Freeform', status: 'untested', detail: 'Ainda não conferidos no jogo' },
+    {
+      subject: 'Pintar na parede, no tamanho certo',
+      status: 'partial',
+      detail: 'Com 10 grafites, 5 Murais e 5 Wildstyles, no PCSX2',
+    },
     { subject: 'PlayStation 2 real', status: 'untested', detail: 'Ainda não testado' },
   ],
   iso: {
@@ -124,10 +144,6 @@ export const DETAILS: ModDetails = {
             'Volte e comece a fase.',
           ],
         },
-        {
-          kind: 'text',
-          text: 'Os extras de Freeform ficam nas últimas páginas de **Aerosol** e **Posters**.',
-        },
       ],
     },
   ],
@@ -143,12 +159,18 @@ export const DETAILS: ModDetails = {
         'A ISO deve ser de outra versão, estar comprimida ou já modificada. Confira o arquivo no verificador desta página.',
     },
     {
+      question: 'Aparece "This graffiti discipline is not available"',
+      answer:
+        'É do próprio jogo: algumas missões não liberam todos os tipos. A missão 1, por exemplo, não aceita Roll-ups.',
+    },
+    {
       question: 'Um espaço do blackbook não muda',
-      answer: 'É do próprio jogo: algumas fases travam um espaço por causa da história.',
+      answer:
+        'É do próprio jogo: algumas fases travam um espaço por causa da história. O mod **10 Grafites por Fase** libera.',
     },
   ],
   uninstall:
-    'Volte a usar a ISO original. Antes, troque os grafites novos equipados por originais e salve; a volta com eles equipados não foi testada.',
+    'Volte a usar a ISO original. Antes, troque os grafites novos equipados por originais e salve; a volta com eles equipados não foi testada. Faça a mesma troca antes de atualizar de uma versão anterior do mod, porque alguns grafites mudaram de tipo ou saíram.',
   files: [
     { path: 'texturas/', description: 'Os grafites no formato do jogo (.st2)' },
     { path: 'pieces.json', description: 'Lista dos Pieces e suas cores de tinta escorrida' },

@@ -1,8 +1,12 @@
 import type { ModDetails } from '../../../models';
+import { SCENES } from '../scenes';
 import { PYTHON_PROBLEM } from '../../shared-steps';
 
 export const DETAILS: ModDetails = {
-  showcase: 'comparison',
+  comparison: {
+    scenes: SCENES,
+    note: 'Os dois lados estão na mesma resolução, em 6x.',
+  },
   description: [
     'As texturas do jogo foram refeitas com quatro vezes mais resolução em cada direção: personagens, Hogwarts, objetos, feitiços, quadribol, retratos e menus.',
     'Os personagens recebem ainda um repinte, com tecido de trama e dobras, cabelo com fios, tricô nos suéteres e pele com mais textura. A ISO não é modificada e o save continua valendo.',

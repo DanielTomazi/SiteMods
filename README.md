@@ -6,7 +6,7 @@ Site que hospeda os mods do repositório [GamingMods](https://github.com/DanielT
 
 - **Biblioteca:** as capas dos jogos, separadas por console.
 - **Página do jogo:** a lista de mods, as telas e os dados do jogo.
-- **Página do mod:** download em ZIP, imagens, instalação passo a passo, testes e arquivos. O mod do Harry Potter tem um comparador de antes e depois; os de Bully e Getting Up têm a lista completa de personagens e grafites.
+- **Página do mod:** download em ZIP, imagens, instalação passo a passo, testes e arquivos. Os mods gráficos têm um comparador de antes e depois; os que acrescentam personagens ou grafites têm a lista completa, com busca.
 - **Gerador de comando:** a pessoa preenche os caminhos e copia o comando pronto.
 - **Verificador de ISO:** calcula o SHA-256 no navegador, sem enviar o arquivo.
 - **Busca (Ctrl K):** jogos, mods, grafites e personagens.
@@ -56,7 +56,7 @@ tools/               importador de conteúdo e servidor de prévia
 3. Acrescente o resumo e o download do mod em `summary.ts`, na pasta do jogo.
 4. Registre o arquivo em `MOD_LOADERS`, em `src/app/content/catalog.ts`.
 
-Quando o mod mudar, rode o importador outra vez: ele refaz o ZIP e atualiza o tamanho e a data mostrados na página.
+Quando o mod mudar, rode o importador outra vez: ele refaz o ZIP e atualiza o tamanho e a data mostrados na página. A lista de grafites do Getting Up vem do `Instrucoes.md` do mod.
 
 Para um jogo novo, crie a pasta com `summary.ts` e `details.ts`, acrescente o identificador em `GameSlug`, a cor em `src/styles/_themes.scss` e o registro em `catalog.ts`. Para um console novo, comece por `src/app/content/consoles.ts`.
 

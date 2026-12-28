@@ -115,11 +115,27 @@ export interface ControlHint {
 
 export type PadButtonName = PadShape | 'up' | 'down' | 'left' | 'right' | 'L1';
 
-export type Showcase = 'graffiti' | 'comparison' | 'characters';
+export type Showcase = 'graffiti' | 'characters';
+
+/** A mesma cena sem o mod e com ele. */
+export interface Scene {
+  readonly id: string;
+  readonly name: string;
+  readonly before: MediaKey;
+  readonly after: MediaKey;
+  readonly ratio: number;
+}
+
+/** Comparador de antes e depois, que ocupa o lugar das imagens no topo da página. */
+export interface Comparison {
+  readonly scenes: readonly Scene[];
+  readonly note: string;
+}
 
 export interface ModDetails {
-  /** Conteúdo próprio do mod: comparador de cenas ou aba com a lista de itens. */
+  /** Aba com a lista de itens que o mod acrescenta. */
   readonly showcase?: Showcase;
+  readonly comparison?: Comparison;
   readonly description: readonly string[];
   readonly runsOn: string;
   /** Espaço livre necessário para instalar. */
@@ -127,7 +143,12 @@ export interface ModDetails {
   readonly gallery: readonly Shot[];
   readonly requirements: readonly string[];
   readonly tests: readonly TestResult[];
-  readonly iso: { readonly serial: string; readonly sha256: string };
+  readonly iso: {
+    readonly serial: string;
+    readonly sha256: string;
+    /** Outra ISO que o mod também aceita. */
+    readonly note?: string;
+  };
   readonly steps: readonly InstallStep[];
   readonly controls?: readonly ControlHint[];
   readonly notes?: { readonly title: string; readonly items: readonly string[] };

@@ -9,6 +9,7 @@ import { definePage } from '@core/seo/page-meta';
 import { FileSizePipe } from '@shared/text/file-size.pipe';
 import { Backdrop } from '@shared/ui/backdrop/backdrop';
 import { Breadcrumb } from '@shared/ui/breadcrumb/breadcrumb';
+import { Gallery } from '@shared/ui/gallery/gallery';
 import { Icon } from '@shared/ui/icon/icon';
 import { MediaViewer } from '@shared/ui/media-viewer/media-viewer';
 import { PadButton } from '@shared/ui/pad-button/pad-button';
@@ -30,6 +31,7 @@ import { TestResults } from './test-results/test-results';
     CharacterList,
     DatePipe,
     FileSizePipe,
+    Gallery,
     GraffitiCatalog,
     Icon,
     InstallGuide,

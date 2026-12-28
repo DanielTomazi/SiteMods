@@ -23,6 +23,14 @@ figure gm-media {
   height: min(80dvh, 60vw);
 }
 
+.has-wall gm-media {
+  width: fit-content;
+  padding: 1.5rem;
+  margin-inline: auto;
+  background: var(--wall);
+  border-radius: var(--radius);
+}
+
 figcaption {
   display: flex;
   gap: 1rem;

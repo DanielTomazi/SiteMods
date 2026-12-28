@@ -7,7 +7,7 @@
  * *.generated.ts em src/app/content.
  */
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, parse, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { zipSync } from 'fflate';
 import sharp from 'sharp';
@@ -26,11 +26,16 @@ const games = join(resolve(source), 'Jogos');
 
 const BULLY = join(games, 'Bully-Canis-Canem-Edit-PS2/Mods/Mod-Menu-de-Personagens');
 const POTTER = join(games, 'Harry-Potter-and-the-Sorcerers-Stone-PS2/Mods/Mod-Graficos-HD');
-const GETTING_UP = join(games, 'Marc-Eckos-Getting-Up-PS2/Mods/Mod-Grafites-Novos');
+const GETTING_UP = join(games, 'Marc-Eckos-Getting-Up-PS2/Mods');
+const GRAFFITI = join(GETTING_UP, 'Mod-Grafites-Novos');
+const TEN_PIECES = join(GETTING_UP, 'Mod-10-Grafites-por-Fase');
+const REMASTER = join(GETTING_UP, 'Mod-Graficos-Remasterizados');
 
 const PACKAGES = {
   'bully/menu-de-personagens': BULLY,
-  'getting-up/grafites-novos': GETTING_UP,
+  'getting-up/grafites-novos': GRAFFITI,
+  'getting-up/dez-grafites-por-fase': TEN_PIECES,
+  'getting-up/graficos-remasterizados': REMASTER,
   'harry-potter/graficos-hd': POTTER,
 };
 
@@ -68,58 +73,32 @@ const REMOTE = {
   'yu-gi-oh-gx/screens/loja': libretro(`Named_Snaps/${yugiohFile}`),
 };
 
+/** Comparativos lado a lado: divisória e altura da faixa com a etiqueta, em pixels. */
 const COMPARISONS = [
-  'personagem-frente',
-  'personagem-costas',
-  'dormitorio',
-  'escada',
-  'olivaras',
-  'detalhe-dormitorio',
-  'detalhe-escada',
-  'detalhe-olivaras',
+  {
+    key: 'harry-potter/graficos-hd',
+    folder: POTTER,
+    gap: 8,
+    label: 58,
+    scenes: [
+      'personagem-frente',
+      'personagem-costas',
+      'dormitorio',
+      'escada',
+      'olivaras',
+      'detalhe-dormitorio',
+      'detalhe-escada',
+      'detalhe-olivaras',
+    ],
+  },
+  {
+    key: 'getting-up/graficos-remasterizados',
+    folder: REMASTER,
+    gap: 6,
+    label: 50,
+    scenes: ['telhado', 'detalhe-parede', 'patio', 'detalhe-muro', 'passarela'],
+  },
 ];
-
-const PIECES = [
-  'throw-up-chiclete',
-  'throw-up-sfc-cromado',
-  'throw-up-gosma',
-  'throw-up-rosquinha',
-  'throw-up-gelo',
-  'throw-up-free-baloes',
-  'throw-up-palmeiras',
-  'wildstyle-setas',
-  'wildstyle-lava',
-  'wildstyle-selva',
-  'wildstyle-neon',
-  'wildstyle-free-cristal',
-  'wildstyle-copacabana',
-  'mural-metro-dragao',
-  'mural-astronauta',
-  'mural-gorila-rei',
-  'mural-onca',
-  'mural-baleia',
-  'mural-robo-boombox',
-  'roll-up-monstrinhos',
-  'roll-up-still-free',
-  'roll-up-a-rua-e-nossa',
-  'roll-up-lata',
-  'lambe-lambe-make-noise',
-  'lambe-lambe-pombo-general',
-  'lambe-lambe-procurado',
-  'lambe-lambe-turn-it-off',
-];
-
-const SPRAYS = [
-  ['lata-rei', [57, 220, 242]],
-  ['caveira-coroada', [255, 87, 56]],
-  ['assinatura-coroa', [255, 255, 255]],
-  ['polvo', [184, 108, 255]],
-  ['never-sleep', [255, 208, 56]],
-  ['assinatura-riscada', [255, 255, 255]],
-  ['boombox', [112, 230, 88]],
-  ['disco-voador', [108, 255, 190]],
-];
-const POSTERS = ['king-can', 'they-watch', 'last-train', 'paint-never-dies'];
 
 /** Salva a imagem em todas as larguras úteis e registra as dimensões no manifesto. */
 async function save(key, input) {
@@ -183,93 +162,57 @@ async function importBackdrops() {
   );
 }
 
-/** Os comparativos vêm lado a lado, com 8 px de divisória e uma etiqueta no rodapé. */
+/** Separa os dois lados de cada comparativo e tira a faixa com a etiqueta. */
 async function importComparisons() {
-  const gap = 8;
-  const label = 58;
-  for (const name of COMPARISONS) {
-    const file = join(POTTER, 'Galeria', `${name}.jpg`);
-    const { width, height } = await sharp(file).metadata();
-    const half = (width - gap) / 2;
-    const crop = { top: 0, width: half, height: height - label };
-    await save(`harry-potter/graficos-hd/${name}-antes`, sharp(file).extract({ left: 0, ...crop }));
-    await save(
-      `harry-potter/graficos-hd/${name}-depois`,
-      sharp(file).extract({ left: half + gap, ...crop }),
-    );
+  for (const { key, folder, gap, label, scenes } of COMPARISONS) {
+    for (const name of scenes) {
+      const file = join(folder, 'Galeria', `${name}.jpg`);
+      const { width, height } = await sharp(file).metadata();
+      const half = (width - gap) / 2;
+      const crop = { top: 0, width: half, height: height - label };
+      await save(`${key}/${name}-antes`, sharp(file).extract({ left: 0, ...crop }));
+      await save(`${key}/${name}-depois`, sharp(file).extract({ left: half + gap, ...crop }));
+    }
   }
 }
 
-/** Isola o desenho de cada spray: fica só o que está entre a cor do fundo e a cor da tinta. */
-async function importFreeform() {
-  const sheet = join(GETTING_UP, 'Galeria/desenhos/freeform.png');
-  const cell = { width: 300, height: 250 };
-
-  for (const [index, [name, paint]] of SPRAYS.entries()) {
-    const { data, info } = await sharp(sheet)
-      .extract({ left: (index % 4) * 300, top: Math.floor(index / 4) * 250, ...cell })
-      .removeAlpha()
-      .raw()
-      .toBuffer({ resolveWithObject: true });
-    const ground = [...data.subarray((info.width - 1) * 3 + 120 * info.width * 3).subarray(0, 3)];
-    const axis = paint.map((channel, i) => channel - ground[i]);
-    const length = axis.reduce((sum, value) => sum + value * value, 0);
-    const output = Buffer.alloc(info.width * info.height * 4);
-
-    for (let pixel = 0; pixel < info.width * info.height; pixel++) {
-      const delta = [0, 1, 2].map((i) => data[pixel * 3 + i] - ground[i]);
-      const amount = delta.reduce((sum, value, i) => sum + value * axis[i], 0) / length;
-      const distance = Math.hypot(...delta.map((value, i) => value - amount * axis[i]));
-      const inLabel = pixel % info.width < 95 && pixel / info.width < 18;
-      const isLabel = inLabel && (distance > 24 || name === 'never-sleep');
-      output.set([...paint, isLabel ? 0 : Math.max(0, Math.min(1, amount)) * 255], pixel * 4);
-    }
-    await save(
-      `getting-up/grafites-novos/freeform/${name}`,
-      sharp(output, { raw: { width: info.width, height: info.height, channels: 4 } }).trim({
-        background: { r: paint[0], g: paint[1], b: paint[2], alpha: 0 },
-        threshold: 40,
-      }),
-    );
-  }
-
-  for (const [index, name] of POSTERS.entries()) {
-    await save(
-      `getting-up/grafites-novos/freeform/${name}`,
-      sharp(sheet).extract({ left: 5 + index * 300, top: 510, width: 285, height: 380 }),
-    );
+/** Salva todas as imagens de uma pasta, com o nome do arquivo no fim da chave. */
+async function saveFolder(key, folder) {
+  for (const file of await readdir(folder)) {
+    await save(`${key}/${parse(file).name}`, sharp(join(folder, file)));
   }
 }
 
 async function importLocal() {
-  for (const name of PIECES) {
-    await save(
-      `getting-up/grafites-novos/pecas/${name}`,
-      sharp(join(GETTING_UP, 'Galeria/desenhos', `${name}.png`)),
-    );
-  }
-  for (const name of ['lava', 'copacabana', 'procurado']) {
-    await save(
-      `getting-up/grafites-novos/${name}`,
-      sharp(join(GETTING_UP, 'Galeria/no-jogo', `${name}.jpg`)),
-    );
-  }
-  for (const name of ['murais', 'roll-ups', 'throw-ups', 'wildstyle']) {
-    await save(
-      `getting-up/grafites-novos/blackbook-${name}`,
-      sharp(join(GETTING_UP, 'Galeria/blackbook', `${name}.jpg`)),
-    );
-  }
-  for (const name of [
-    'gary',
-    'peanut',
-    'mumia',
-    'menu-gary',
-    'menu-miss-peabody',
-    'menu-pitbull',
-  ]) {
-    await save(`bully/menu-de-personagens/${name}`, sharp(join(BULLY, 'Galeria', `${name}.jpg`)));
-  }
+  await saveFolder('getting-up/grafites-novos/pecas', join(GRAFFITI, 'Galeria/desenhos'));
+  await saveFolder('getting-up/grafites-novos/no-jogo', join(GRAFFITI, 'Galeria/no-jogo'));
+  await saveFolder('getting-up/dez-grafites-por-fase', join(TEN_PIECES, 'Galeria'));
+  await save(
+    'getting-up/graficos-remasterizados/tela-cheia',
+    sharp(join(REMASTER, 'Galeria/tela-cheia.jpg')),
+  );
+  await saveFolder('bully/menu-de-personagens', join(BULLY, 'Galeria'));
+}
+
+/** Lê os grafites das instruções do mod: um título por tipo e uma linha de tabela por desenho. */
+async function readPieces() {
+  const text = await readFile(join(GRAFFITI, 'Instrucoes.md'), 'utf8');
+  const section = text.slice(
+    text.indexOf('### Todos os Pieces'),
+    text.indexOf('## Arquivos do mod'),
+  );
+  const row = /src="Galeria\/desenhos\/([^"]+)\.png"[^|]*\| \*\*(.+?)\*\*<br>(.+?) \|/g;
+  return section
+    .split('\n#### ')
+    .slice(1)
+    .map((block) => ({
+      name: block.slice(0, block.indexOf('\n')).trim(),
+      pieces: [...block.matchAll(row)].map(([, id, name, description]) => ({
+        id,
+        name,
+        description,
+      })),
+    }));
 }
 
 /** Lê a tabela LISTA do menu.lua: nome da categoria seguido de pares (modelo, nome). */
@@ -336,13 +279,16 @@ await rm(downloadsDir, { recursive: true, force: true });
 await importRemote();
 await importBackdrops();
 await importComparisons();
-await importFreeform();
 await importLocal();
 
 const characters = await readCharacters();
 await writeGenerated('media.generated.ts', 'MEDIA', manifest);
 await writeGenerated('downloads.generated.ts', 'DOWNLOADS', await buildPackages());
+const pieces = await readPieces();
+await writeGenerated('games/getting-up/pieces.generated.ts', 'PIECE_GROUPS', pieces);
 await writeGenerated('games/bully/characters.generated.ts', 'CHARACTER_GROUPS', characters);
 
-const total = characters.reduce((sum, group) => sum + group.characters.length, 0);
-console.log(`${Object.keys(manifest).length} imagens e ${total} personagens importados.`);
+const count = (groups, key) => groups.reduce((sum, group) => sum + group[key].length, 0);
+console.log(
+  `${Object.keys(manifest).length} imagens, ${count(characters, 'characters')} personagens e ${count(pieces, 'pieces')} grafites importados.`,
+);
