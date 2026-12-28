@@ -1,4 +1,4 @@
-# GamingMods, o site
+# TomaziMods
 
 Site que hospeda os mods do repositório [GamingMods](https://github.com/DanielTomazi/GamingMods), separados por console e por jogo. Cada mod tem download, imagens dele funcionando e instruções de uso. Feito em Angular 22, com todas as páginas pré-renderizadas.
 
