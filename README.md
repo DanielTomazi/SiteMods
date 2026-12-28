@@ -1,6 +1,6 @@
 # TomaziMods
 
-Site que hospeda os mods do repositório [GamingMods](https://github.com/DanielTomazi/GamingMods), separados por console e por jogo. Cada mod tem download, imagens dele funcionando e instruções de uso. Feito em Angular 22, com todas as páginas pré-renderizadas.
+Site que hospeda os mods do repositório [TomaziMods](https://github.com/DanielTomazi/TomaziMods), separados por console e por jogo. Cada mod tem download, imagens dele funcionando e instruções de uso. Feito em Angular 22, com todas as páginas pré-renderizadas.
 
 ![Página inicial, com as capas dos jogos de PlayStation 2](docs/imagens/biblioteca.webp)
 
