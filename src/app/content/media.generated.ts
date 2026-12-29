@@ -1265,5 +1265,1027 @@ export const MEDIA = {
       480,
       915
     ]
+  },
+  "yu-gi-oh-gx/exame-de-admissao/jogo-quarto-obelisco": {
+    "width": 1280,
+    "height": 721,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "yu-gi-oh-gx/exame-de-admissao/quarto-obelisco": {
+    "width": 1100,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1100
+    ]
+  },
+  "yu-gi-oh-gx/exame-de-admissao/quarto-ra": {
+    "width": 1100,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1100
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/academia-1": {
+    "width": 1800,
+    "height": 1600,
+    "widths": [
+      480,
+      960,
+      1600,
+      1800
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/academia-2": {
+    "width": 1800,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1600,
+      1800
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/destaques": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600,
+      1800
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/dormitorio-abandonado": {
+    "width": 1800,
+    "height": 1600,
+    "widths": [
+      480,
+      960,
+      1600,
+      1800
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/floresta": {
+    "width": 1800,
+    "height": 2400,
+    "widths": [
+      480,
+      960,
+      1600,
+      1800
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/jogo-auditorio": {
+    "width": 1280,
+    "height": 719,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/jogo-biblioteca": {
+    "width": 1280,
+    "height": 717,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/jogo-heliporto": {
+    "width": 1280,
+    "height": 714,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/jogo-quarto-do-zane": {
+    "width": 1280,
+    "height": 716,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/jogo-quartos-obelisco-feminino": {
+    "width": 1280,
+    "height": 719,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/jogo-restaurante-obelisco": {
+    "width": 1280,
+    "height": 715,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/jogo-saguao-obelisco-masculino": {
+    "width": 1280,
+    "height": 718,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/obelisco-feminino": {
+    "width": 1800,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1600,
+      1800
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/obelisco-masculino": {
+    "width": 1800,
+    "height": 800,
+    "widths": [
+      480,
+      960,
+      1600,
+      1800
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/porto-penhasco-e-praia": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1600,
+      1800
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/slifer-e-ra": {
+    "width": 1800,
+    "height": 1600,
+    "widths": [
+      480,
+      960,
+      1600,
+      1800
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/vulcao-e-laboratorio": {
+    "width": 1800,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1600,
+      1800
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/saguao-principal-da-academia": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/corredores-internos-da-academia": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/escadarias-internas-da-academia": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/auditorio-principal": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/biblioteca": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/computadores-da-biblioteca": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/enfermaria": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/ginasio-esportivo": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/exposicao-do-deck-do-yugi": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/terraco-da-academia": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/sala-dos-professores": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/escritorio-do-crowler": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/sala-de-aula-adicional": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/sala-de-alquimia-do-banner": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/arquibancadas-da-arena-principal": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/passagem-secreta-do-diretor": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/quadras-de-tenis": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/clube-de-tenis": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/campo-de-beisebol": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/tuneis-subterraneos-da-academia": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/camara-dos-sete-portoes": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/area-dos-sete-selos": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/selamento-das-bestas-sagradas": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/confronto-contra-kagemaru": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/esconderijo-dos-escorpioes-negros": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/quarto-reformado-do-chazz": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/quarto-do-professor-banner": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/banheiros-coletivos-do-slifer": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/fundos-do-dormitorio-slifer": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/arena-do-festival-dos-espiritos": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/area-de-festividades-do-slifer": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/hall-de-entrada-do-ra": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/corredores-internos-do-ra": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/quartos-dos-estudantes-do-ra": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/quarto-do-bastion-misawa": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/refeitorio-do-ra": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/jardins-do-ra": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/saguao-do-obelisco-masculino": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/corredores-do-obelisco-masculino": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/quartos-do-obelisco-masculino": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/quarto-do-zane-truesdale": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/antigo-quarto-do-chazz": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/restaurante-do-obelisco": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/hall-do-obelisco-feminino": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/corredores-do-obelisco-feminino": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/quartos-do-obelisco-feminino": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/quarto-da-alexis-jasmine-e-mindy": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/banho-ao-ar-livre-do-obelisco": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/jardins-do-obelisco-feminino": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/atras-do-obelisco-feminino": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/margens-do-lago-do-obelisco": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/duelo-sobre-o-lago": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/entrada-do-castelo-da-camula": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/castelo-da-camula": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/salao-de-duelos-da-camula": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/interior-do-castelo-da-camula": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/entrada-do-dormitorio-abandonado": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/saguao-do-dormitorio-abandonado": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/corredores-do-dormitorio-abandonado": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/quartos-do-dormitorio-abandonado": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/escadaria-subterranea": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/porao-do-duelo-contra-titan": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/passagens-secretas-do-dormitorio": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/laboratorio-secreto-do-banner": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/camara-do-caixao-do-banner": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/duelo-contra-amnael": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/floresta-profunda": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/cachoeira-do-damon": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/lago-da-cachoeira-do-damon": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/montanha-de-treino-do-damon": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/ruinas-antigas-da-academia": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/entrada-das-ruinas-dos-guardioes": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/pedra-com-o-olho-de-wdjat": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/poco-das-cartas-rejeitadas": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/interior-do-poco-das-cartas": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/usina-eletrica": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/interior-da-usina-eletrica": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/coliseu-da-tania": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/arena-central-do-coliseu": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/alojamento-do-bastion-no-coliseu": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/dimensao-dos-guardioes-do-tumulo": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/templo-dos-guardioes-do-tumulo": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/base-do-farol": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/armazem-do-porto": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/heliporto": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/cais": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/embarque-e-desembarque": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/submarino-do-almirante": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/penhascos": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/praia": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/costoes-rochosos": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/base-do-vulcao": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/trilhas-do-vulcao": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/encostas-do-vulcao": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/cratera-principal-do-vulcao": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/duelo-contra-nightshroud": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/fontes-termais": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/banhos-termais-internos": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/portal-do-kaibaman": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/caverna-azul-do-kaibaman": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/mundo-dos-espiritos-de-duelo": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/setor-de-experiencias-do-sal": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/treinamento-dos-macacos": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
+  },
+  "yu-gi-oh-gx/novas-areas/areas/cativeiros-do-laboratorio-sal": {
+    "width": 600,
+    "height": 368,
+    "widths": [
+      480,
+      600
+    ]
   }
 } as const;

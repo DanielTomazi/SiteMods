@@ -30,6 +30,11 @@ const GETTING_UP = join(games, 'Marc-Eckos-Getting-Up-PS2/Mods');
 const GRAFFITI = join(GETTING_UP, 'Mod-Grafites-Novos');
 const TEN_PIECES = join(GETTING_UP, 'Mod-10-Grafites-por-Fase');
 const REMASTER = join(GETTING_UP, 'Mod-Graficos-Remasterizados');
+const TAG_FORCE = join(games, 'Yu-Gi-Oh-GX-Tag-Force-Evolution-PS2/Mods');
+const THREE_COPIES = join(TAG_FORCE, 'Mod-3-Copias-de-Cada-Carta');
+const ALL_PACKS = join(TAG_FORCE, 'Mod-Todos-os-Packs-na-Loja');
+const NEW_AREAS = join(TAG_FORCE, 'Mod-Novas-Areas');
+const EXAM = join(TAG_FORCE, 'Mod-Exame-de-Admissao');
 
 const PACKAGES = {
   'bully/menu-de-personagens': BULLY,
@@ -37,6 +42,10 @@ const PACKAGES = {
   'getting-up/dez-grafites-por-fase': TEN_PIECES,
   'getting-up/graficos-remasterizados': REMASTER,
   'harry-potter/graficos-hd': POTTER,
+  'yu-gi-oh-gx/tres-copias-de-cada-carta': THREE_COPIES,
+  'yu-gi-oh-gx/todos-os-packs-na-loja': ALL_PACKS,
+  'yu-gi-oh-gx/novas-areas': NEW_AREAS,
+  'yu-gi-oh-gx/exame-de-admissao': EXAM,
 };
 
 const WIDTHS = [480, 960, 1600];
@@ -99,6 +108,24 @@ const COMPARISONS = [
     scenes: ['telhado', 'detalhe-parede', 'patio', 'detalhe-muro', 'passarela'],
   },
 ];
+
+/** Folhas com as áreas do Novas Áreas, na ordem da lista do mod: 3 por linha, com o nome em cima. */
+const AREA_SHEETS = {
+  files: [
+    'academia-1',
+    'academia-2',
+    'slifer-e-ra',
+    'obelisco-masculino',
+    'obelisco-feminino',
+    'dormitorio-abandonado',
+    'floresta',
+    'porto-penhasco-e-praia',
+    'vulcao-e-laboratorio',
+  ],
+  columns: 3,
+  cell: { width: 600, height: 400 },
+  label: 32,
+};
 
 /** Salva a imagem em todas as larguras úteis e registra as dimensões no manifesto. */
 async function save(key, input) {
@@ -177,8 +204,8 @@ async function importComparisons() {
 }
 
 /** Salva todas as imagens de uma pasta, com o nome do arquivo no fim da chave. */
-async function saveFolder(key, folder) {
-  for (const file of await readdir(folder)) {
+async function saveFolder(key, folder, pattern = /./) {
+  for (const file of (await readdir(folder)).filter((name) => pattern.test(name))) {
     await save(`${key}/${parse(file).name}`, sharp(join(folder, file)));
   }
 }
@@ -192,6 +219,8 @@ async function importLocal() {
     sharp(join(REMASTER, 'Galeria/tela-cheia.jpg')),
   );
   await saveFolder('bully/menu-de-personagens', join(BULLY, 'Galeria'));
+  await saveFolder('yu-gi-oh-gx/exame-de-admissao', join(EXAM, 'Galeria'));
+  await saveFolder('yu-gi-oh-gx/novas-areas', join(NEW_AREAS, 'Galeria'));
 }
 
 /** Lê os grafites das instruções do mod: um título por tipo e uma linha de tabela por desenho. */
@@ -213,6 +242,61 @@ async function readPieces() {
         description,
       })),
     }));
+}
+
+/** Lê a lista de áreas do mod, separada pelos lugares do mapa que estão na tabela das instruções. */
+async function readAreas() {
+  const { areas } = JSON.parse(await readFile(join(NEW_AREAS, 'Arquivos/remendos.json'), 'utf8'));
+  const text = await readFile(join(NEW_AREAS, 'Instrucoes.md'), 'utf8');
+  const section = text.slice(text.indexOf('## Lista de áreas'), text.indexOf('## Quem vai aonde'));
+  let start = 0;
+  const groups = [...section.matchAll(/^\| (.+?) \| (\d+) \| (.+) \|$/gm)].map(
+    ([, place, count, names]) => {
+      const slice = areas.slice(start, (start += Number(count)));
+      if (slice.join(', ') !== names) throw new Error(`Lista de áreas diferente em ${place}.`);
+      return {
+        name: place.replace(/^Dormitório (?=[A-Z])/, ''),
+        areas: slice.map((name) => ({ id: slugify(name), name })),
+      };
+    },
+  );
+  if (start !== areas.length) throw new Error('A tabela não tem todas as áreas.');
+  return groups;
+}
+
+function slugify(name) {
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-');
+}
+
+/** Recorta cada área das folhas. A última linha, quando tem uma área só, fica centralizada. */
+async function importAreas(groups) {
+  const { files, columns, cell, label } = AREA_SHEETS;
+  const ids = groups.flatMap((group) => group.areas.map(({ id }) => id));
+  const total = ids.length;
+  for (const file of files) {
+    const sheet = join(NEW_AREAS, 'Galeria', `${file}.jpg`);
+    const { height } = await sharp(sheet).metadata();
+    const rows = height / cell.height;
+    const corner = { left: 0, top: (rows - 1) * cell.height, ...cell };
+    const { channels } = await sharp(await sharp(sheet).extract(corner).toBuffer()).stats();
+    const single = channels[0].stdev < 2;
+    const count = single ? (rows - 1) * columns + 1 : rows * columns;
+    for (const [index, id] of ids.splice(0, count).entries()) {
+      const column = single && index === count - 1 ? 1 : index % columns;
+      const crop = {
+        left: column * cell.width,
+        top: Math.floor(index / columns) * cell.height + label,
+        width: cell.width,
+        height: cell.height - label,
+      };
+      await save(`yu-gi-oh-gx/novas-areas/areas/${id}`, sharp(sheet).extract(crop));
+    }
+  }
+  if (ids.length) throw new Error(`Faltou imagem para ${ids.length} de ${total} áreas.`);
 }
 
 /** Lê a tabela LISTA do menu.lua: nome da categoria seguido de pares (modelo, nome). */
@@ -281,6 +365,8 @@ await importBackdrops();
 await importComparisons();
 await importLocal();
 
+const areas = await readAreas();
+await importAreas(areas);
 const characters = await readCharacters();
 await writeGenerated('media.generated.ts', 'MEDIA', manifest);
 await writeGenerated('downloads.generated.ts', 'DOWNLOADS', await buildPackages());
@@ -288,7 +374,9 @@ const pieces = await readPieces();
 await writeGenerated('games/getting-up/pieces.generated.ts', 'PIECE_GROUPS', pieces);
 await writeGenerated('games/bully/characters.generated.ts', 'CHARACTER_GROUPS', characters);
 
+await writeGenerated('games/yu-gi-oh-gx/areas.generated.ts', 'AREA_GROUPS', areas);
+
 const count = (groups, key) => groups.reduce((sum, group) => sum + group[key].length, 0);
 console.log(
-  `${Object.keys(manifest).length} imagens, ${count(characters, 'characters')} personagens e ${count(pieces, 'pieces')} grafites importados.`,
+  `${Object.keys(manifest).length} imagens, ${count(characters, 'characters')} personagens, ${count(pieces, 'pieces')} grafites e ${count(areas, 'areas')} áreas importados.`,
 );

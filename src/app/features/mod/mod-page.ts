@@ -3,6 +3,8 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CONSOLES } from '@content/consoles';
+import { GRAFFITI } from '@content/games/getting-up/pieces';
+import { AREAS } from '@content/games/yu-gi-oh-gx/areas';
 import type { Game, Mod } from '@content/models';
 import { REPOSITORY } from '@content/repository';
 import { definePage } from '@core/seo/page-meta';
@@ -15,10 +17,10 @@ import { MediaViewer } from '@shared/ui/media-viewer/media-viewer';
 import { PadButton } from '@shared/ui/pad-button/pad-button';
 import { RichText } from '@shared/ui/rich-text/rich-text';
 import { CharacterList } from './character-list/character-list';
-import { GraffitiCatalog } from './graffiti-catalog/graffiti-catalog';
 import { InstallGuide } from './install-guide/install-guide';
 import { IsoChecker } from './iso-checker/iso-checker';
 import { type ModTab, tabsFor } from './mod-tabs';
+import { PictureCatalog } from './picture-catalog/picture-catalog';
 import { ProblemList } from './problem-list/problem-list';
 import { SceneComparison } from './scene-comparison/scene-comparison';
 import { TestResults } from './test-results/test-results';
@@ -32,12 +34,12 @@ import { TestResults } from './test-results/test-results';
     DatePipe,
     FileSizePipe,
     Gallery,
-    GraffitiCatalog,
     Icon,
     InstallGuide,
     IsoChecker,
     MediaViewer,
     PadButton,
+    PictureCatalog,
     ProblemList,
     RichText,
     RouterLink,
@@ -61,6 +63,8 @@ export class ModPage {
 
   private readonly router = inject(Router);
   protected readonly repository = REPOSITORY;
+  protected readonly graffiti = GRAFFITI;
+  protected readonly areas = AREAS;
 
   protected readonly tabs = computed(() => tabsFor(this.mod().showcase));
   protected readonly tab = computed<ModTab>(

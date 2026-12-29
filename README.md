@@ -53,11 +53,15 @@ A aba também tem os controles do mod, quando há, os problemas comuns e como re
 
 ![Aba Instalação do Menu de Personagens](docs/imagens/instalacao.webp)
 
-#### Abas Grafites e Personagens
+#### Abas Grafites, Áreas e Personagens
 
 Mostram tudo o que o mod acrescenta. Os 87 grafites do Getting Up têm busca, filtro por tipo e ampliação.
 
 ![Aba Grafites, com busca e filtro por tipo](docs/imagens/grafites.webp)
+
+As 104 áreas novas do Yu-Gi-Oh! GX funcionam do mesmo jeito, separadas pelo lugar do mapa que abre cada uma.
+
+![Aba Áreas, com busca e filtro por lugar do mapa](docs/imagens/areas.webp)
 
 Os 234 personagens do Bully aparecem por categoria, na mesma ordem do menu do jogo.
 
@@ -73,7 +77,7 @@ A aba **Arquivos** explica para que serve cada arquivo do ZIP, e a **Descrição
 
 ### Busca
 
-Abre em qualquer página, pelo botão do topo ou com **Ctrl K**. Encontra jogos, mods, grafites e personagens, mesmo sem os acentos.
+Abre em qualquer página, pelo botão do topo ou com **Ctrl K**. Encontra jogos, mods, grafites, áreas e personagens, mesmo sem os acentos.
 
 ![Busca aberta, com os resultados de "lobo"](docs/imagens/busca.webp)
 
@@ -128,7 +132,7 @@ tools/               importador de conteúdo e servidor de prévia
 3. Acrescente o resumo e o download do mod em `summary.ts`, na pasta do jogo.
 4. Registre o arquivo em `MOD_LOADERS`, em `src/app/content/catalog.ts`.
 
-Quando o mod mudar, rode o importador outra vez: ele refaz o ZIP e atualiza o tamanho e a data mostrados na página. A lista de grafites do Getting Up vem do `Instrucoes.md` do mod.
+Quando o mod mudar, rode o importador outra vez: ele refaz o ZIP e atualiza o tamanho e a data mostrados na página. A lista de grafites do Getting Up vem do `Instrucoes.md` do mod, e a de áreas do Yu-Gi-Oh! GX, dos arquivos e das imagens do Novas Áreas.
 
 Para um jogo novo, crie a pasta com `summary.ts` e `details.ts`, acrescente o identificador em `GameSlug`, a cor em `src/styles/_themes.scss` e o registro em `catalog.ts`. Para um console novo, comece por `src/app/content/consoles.ts`.
 

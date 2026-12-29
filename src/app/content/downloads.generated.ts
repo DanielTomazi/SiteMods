@@ -29,5 +29,29 @@ export const DOWNLOADS = {
     "bytes": 2586511,
     "files": 15,
     "updated": "2026-12-27"
+  },
+  "yu-gi-oh-gx/tres-copias-de-cada-carta": {
+    "file": "yu-gi-oh-gx-tres-copias-de-cada-carta.zip",
+    "bytes": 5036,
+    "files": 3,
+    "updated": "2026-12-29"
+  },
+  "yu-gi-oh-gx/todos-os-packs-na-loja": {
+    "file": "yu-gi-oh-gx-todos-os-packs-na-loja.zip",
+    "bytes": 4276,
+    "files": 3,
+    "updated": "2026-12-29"
+  },
+  "yu-gi-oh-gx/novas-areas": {
+    "file": "yu-gi-oh-gx-novas-areas.zip",
+    "bytes": 5759029,
+    "files": 26,
+    "updated": "2026-12-29"
+  },
+  "yu-gi-oh-gx/exame-de-admissao": {
+    "file": "yu-gi-oh-gx-exame-de-admissao.zip",
+    "bytes": 726525,
+    "files": 14,
+    "updated": "2026-12-29"
   }
 } as const;

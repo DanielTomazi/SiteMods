@@ -1,0 +1,48 @@
+@if (collection().note; as note) {
+  <p class="note">{{ note }}</p>
+}
+
+<div class="toolbar">
+  <label class="text-field">
+    <gm-icon name="search" />
+    <input
+      id="picture-search"
+      type="search"
+      [placeholder]="collection().searchLabel"
+      [attr.aria-label]="collection().searchLabel"
+      autocomplete="off"
+      [value]="text()"
+      (input)="type($event)"
+    />
+  </label>
+  <div class="groups" role="group" [attr.aria-label]="collection().groupLabel">
+    <button type="button" [attr.aria-pressed]="!group()" (click)="group.set(null)">
+      {{ collection().allLabel }}
+    </button>
+    @for (option of collection().groups; track option.name) {
+      <button
+        type="button"
+        [attr.aria-pressed]="group() === option.name"
+        (click)="group.set(option.name)"
+      >
+        {{ option.name }}
+      </button>
+    }
+  </div>
+</div>
+
+<ul>
+  @for (item of items(); track item.id; let index = $index) {
+    <li>
+      <button type="button" (click)="opened.set(index)" [attr.aria-label]="'Ampliar: ' + item.name">
+        <gm-media [key]="item.media" [alt]="item.description ?? ''" sizes="300px" />
+      </button>
+      <strong>{{ item.name }}</strong>
+      <span>{{ item.group }}</span>
+    </li>
+  } @empty {
+    <li>{{ collection().emptyText }}</li>
+  }
+</ul>
+
+<gm-lightbox [wall]="!!collection().wall" [shots]="shots()" [(index)]="opened" />

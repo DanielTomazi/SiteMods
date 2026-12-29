@@ -1,0 +1,97 @@
+.note {
+  margin-bottom: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin-bottom: 1.75rem;
+
+  .text-field {
+    flex: 0 1 18rem;
+  }
+}
+
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  button {
+    min-height: 2.75rem;
+    padding-inline: 0.95rem;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    background: var(--surface);
+    border-radius: var(--radius);
+
+    &:hover {
+      background: var(--surface-3);
+    }
+
+    &[aria-pressed='true'] {
+      color: var(--on-accent);
+      background: var(--accent);
+    }
+  }
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem 1rem;
+}
+
+li {
+  button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 0.6rem;
+    cursor: zoom-in;
+    overflow: hidden;
+    border-radius: var(--radius);
+    transition: filter 0.2s;
+
+    &:hover {
+      filter: brightness(1.15);
+    }
+  }
+
+  strong,
+  span {
+    display: block;
+  }
+
+  span {
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+}
+
+gm-media {
+  aspect-ratio: 600 / 368;
+}
+
+/* Desenhos com transparência ficam sobre uma parede, com folga em volta. */
+:host(.has-wall) {
+  li button {
+    padding: 0.75rem;
+    background: var(--wall);
+  }
+
+  gm-media {
+    --media-fit: contain;
+
+    aspect-ratio: 2;
+  }
+}
+
+@media (max-width: 40rem) {
+  ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}

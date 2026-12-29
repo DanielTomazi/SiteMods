@@ -150,6 +150,12 @@
 .more {
   margin-top: 3rem;
 
+  > p {
+    max-width: 44rem;
+    margin: -0.5rem 0 1.25rem;
+    color: var(--ink-soft);
+  }
+
   h2 {
     margin-bottom: 1rem;
     font-size: 1.1875rem;

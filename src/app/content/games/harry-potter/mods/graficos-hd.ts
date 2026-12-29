@@ -47,6 +47,7 @@ export const DETAILS: ModDetails = {
     { subject: 'PlayStation 2 real', status: 'unsupported', detail: 'Só funciona no emulador' },
   ],
   iso: {
+    region: 'Americana',
     serial: 'SLUS-20826',
     sha256: '3eef56919a53d0d4ee9b6c2080fc63ed596665b46f1ebd4fd8b363cede603f24',
   },

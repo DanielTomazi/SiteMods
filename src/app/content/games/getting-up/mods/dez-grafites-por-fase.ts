@@ -66,6 +66,7 @@ export const DETAILS: ModDetails = {
     { subject: 'PlayStation 2 real', status: 'untested', detail: 'Ainda não testado' },
   ],
   iso: {
+    region: 'Americana',
     serial: 'SLUS-21032',
     sha256: '10861b40d02d726cc36a582b1b04fb318fd912aaf5b726873931cbc297a2b15a',
     note: 'O verificador só reconhece a ISO original. A que tem o Grafites Novos também serve, mas aparece como diferente.',

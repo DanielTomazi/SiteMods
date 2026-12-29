@@ -1,7 +1,7 @@
 import type { Showcase } from '@content/models';
 
 export type ModTab =
-  'descricao' | 'instalacao' | 'personagens' | 'grafites' | 'testes' | 'arquivos';
+  'descricao' | 'instalacao' | 'personagens' | 'grafites' | 'areas' | 'testes' | 'arquivos';
 
 interface TabOption {
   readonly id: ModTab;
@@ -12,6 +12,7 @@ interface TabOption {
 const EXTRA: Partial<Record<Showcase, TabOption>> = {
   characters: { id: 'personagens', label: 'Personagens' },
   graffiti: { id: 'grafites', label: 'Grafites' },
+  areas: { id: 'areas', label: 'Áreas' },
 };
 
 export function tabsFor(showcase?: Showcase): readonly TabOption[] {

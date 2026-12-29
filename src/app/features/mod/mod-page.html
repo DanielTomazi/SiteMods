@@ -47,7 +47,7 @@
         </div>
         <div>
           <dt>Versão do jogo</dt>
-          <dd>Americana, {{ mod().iso.serial }}</dd>
+          <dd>{{ mod().iso.region }}, {{ mod().iso.serial }}</dd>
         </div>
         <div>
           <dt>Testado em</dt>
@@ -108,6 +108,13 @@
             <gm-gallery [shots]="mod().gallery" />
           </section>
         }
+        @if (mod().overview; as overview) {
+          <section class="more">
+            <h2>{{ overview.title }}</h2>
+            <p>{{ overview.note }}</p>
+            <gm-gallery [shots]="overview.shots" />
+          </section>
+        }
       </ng-template>
     </div>
 
@@ -158,7 +165,16 @@
     }
     @if (mod().showcase === 'graffiti') {
       <div ngTabPanel value="grafites" [hidden]="tab() !== 'grafites'">
-        <ng-template ngTabContent><gm-graffiti-catalog [query]="busca() ?? ''" /></ng-template>
+        <ng-template ngTabContent>
+          <gm-picture-catalog [collection]="graffiti" [query]="busca() ?? ''" />
+        </ng-template>
+      </div>
+    }
+    @if (mod().showcase === 'areas') {
+      <div ngTabPanel value="areas" [hidden]="tab() !== 'areas'">
+        <ng-template ngTabContent>
+          <gm-picture-catalog [collection]="areas" [query]="busca() ?? ''" />
+        </ng-template>
       </div>
     }
 

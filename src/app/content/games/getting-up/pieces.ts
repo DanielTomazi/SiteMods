@@ -1,4 +1,4 @@
-import type { MediaKey } from '../../models';
+import type { MediaKey, PictureCollection } from '../../models';
 import { PIECE_GROUPS } from './pieces.generated';
 
 export interface Piece {
@@ -20,3 +20,12 @@ export const PIECE_STYLES: readonly PieceStyle[] = PIECE_GROUPS.map(({ name, pie
     media: `getting-up/grafites-novos/pecas/${piece.id}` as const,
   })),
 }));
+
+export const GRAFFITI: PictureCollection = {
+  searchLabel: 'Nome do grafite',
+  groupLabel: 'Tipo',
+  allLabel: 'Todos',
+  emptyText: 'Nenhum grafite encontrado.',
+  wall: true,
+  groups: PIECE_STYLES.map(({ name, pieces }) => ({ name, items: pieces })),
+};

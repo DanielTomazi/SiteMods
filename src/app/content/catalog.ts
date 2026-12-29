@@ -29,6 +29,12 @@ const MOD_LOADERS: Record<string, () => Promise<{ DETAILS: ModDetails }>> = {
     import('./games/getting-up/mods/graficos-remasterizados'),
   'harry-potter/graficos-hd': () => import('./games/harry-potter/mods/graficos-hd'),
   'bully/menu-de-personagens': () => import('./games/bully/mods/menu-de-personagens'),
+  'yu-gi-oh-gx/novas-areas': () => import('./games/yu-gi-oh-gx/mods/novas-areas'),
+  'yu-gi-oh-gx/exame-de-admissao': () => import('./games/yu-gi-oh-gx/mods/exame-de-admissao'),
+  'yu-gi-oh-gx/tres-copias-de-cada-carta': () =>
+    import('./games/yu-gi-oh-gx/mods/tres-copias-de-cada-carta'),
+  'yu-gi-oh-gx/todos-os-packs-na-loja': () =>
+    import('./games/yu-gi-oh-gx/mods/todos-os-packs-na-loja'),
 };
 
 export const MOD_COUNT = GAMES.reduce((total, game) => total + game.mods.length, 0);

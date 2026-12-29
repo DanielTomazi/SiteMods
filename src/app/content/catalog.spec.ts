@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { GAMES, loadGame, loadMod } from './catalog';
 import { CHARACTERS, GROUPS } from './games/bully/characters';
 import { PIECE_STYLES } from './games/getting-up/pieces';
+import { AREAS } from './games/yu-gi-oh-gx/areas';
 
 describe('catálogo', () => {
   it('não repete endereços', () => {
@@ -31,11 +32,13 @@ describe('catálogo', () => {
     expect(await loadMod('bully', 'nada')).toBeUndefined();
   });
 
-  it('tem a quantidade certa de personagens e grafites', () => {
+  it('tem a quantidade certa de personagens, grafites e áreas', () => {
     expect(CHARACTERS).toHaveLength(234);
     expect(GROUPS).toHaveLength(17);
     expect(CHARACTERS.filter((character) => character.media)).toHaveLength(5);
     expect(PIECE_STYLES.flatMap((style) => style.pieces)).toHaveLength(87);
+    expect(AREAS.groups).toHaveLength(12);
+    expect(AREAS.groups.flatMap((group) => group.items)).toHaveLength(104);
   });
 });
 

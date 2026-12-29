@@ -115,7 +115,26 @@ export interface ControlHint {
 
 export type PadButtonName = PadShape | 'up' | 'down' | 'left' | 'right' | 'L1';
 
-export type Showcase = 'graffiti' | 'characters';
+export type Showcase = 'graffiti' | 'characters' | 'areas';
+
+export interface PictureItem {
+  readonly id: string;
+  readonly name: string;
+  readonly description?: string;
+  readonly media: MediaKey;
+}
+
+/** Itens que o mod acrescenta ao jogo, cada um com a sua imagem. */
+export interface PictureCollection {
+  readonly searchLabel: string;
+  readonly groupLabel: string;
+  readonly allLabel: string;
+  readonly emptyText: string;
+  readonly note?: string;
+  /** Põe um fundo de parede atrás de desenhos com transparência. */
+  readonly wall?: boolean;
+  readonly groups: readonly { readonly name: string; readonly items: readonly PictureItem[] }[];
+}
 
 /** A mesma cena sem o mod e com ele. */
 export interface Scene {
@@ -141,9 +160,16 @@ export interface ModDetails {
   /** Espaço livre necessário para instalar. */
   readonly space: string;
   readonly gallery: readonly Shot[];
+  /** Imagens de conjunto, mostradas depois da descrição. */
+  readonly overview?: {
+    readonly title: string;
+    readonly note: string;
+    readonly shots: readonly Shot[];
+  };
   readonly requirements: readonly string[];
   readonly tests: readonly TestResult[];
   readonly iso: {
+    readonly region: 'Americana' | 'Europeia';
     readonly serial: string;
     readonly sha256: string;
     /** Outra ISO que o mod também aceita. */

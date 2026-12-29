@@ -85,6 +85,7 @@ export const DETAILS: ModDetails = {
     { subject: 'PlayStation 2 real', status: 'untested', detail: 'Ainda não testado' },
   ],
   iso: {
+    region: 'Americana',
     serial: 'SLUS-21269',
     sha256: '6c95edf7803aa79fdc816295cf2e03066599a6693f7d543fbcdb78d1d1128d5e',
   },

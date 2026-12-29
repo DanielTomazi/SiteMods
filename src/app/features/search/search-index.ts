@@ -3,6 +3,7 @@ import { GAMES } from '@content/catalog';
 import { CONSOLES } from '@content/consoles';
 import { CHARACTERS } from '@content/games/bully/characters';
 import { PIECE_STYLES } from '@content/games/getting-up/pieces';
+import { AREAS } from '@content/games/yu-gi-oh-gx/areas';
 import { normalize } from '@shared/text/normalize';
 
 export interface SearchEntry {
@@ -88,6 +89,21 @@ export class SearchIndex {
             },
             1,
             piece.description,
+          ),
+        ),
+      ),
+      ...AREAS.groups.flatMap((group) =>
+        group.items.map((area) =>
+          add(
+            {
+              id: area.id,
+              title: area.name,
+              context: `Área de Yu-Gi-Oh! GX, ${group.name}`,
+              path: '/jogos/yu-gi-oh-gx/novas-areas',
+              queryParams: { aba: 'areas', busca: area.name },
+              fragment: 'detalhes',
+            },
+            1,
           ),
         ),
       ),

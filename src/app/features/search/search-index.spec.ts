@@ -12,9 +12,10 @@ describe('SearchIndex', () => {
     expect(titles('fenix')).toContain('Fênix SFC');
   });
 
-  it('encontra personagens e grafites', () => {
+  it('encontra personagens, grafites e áreas', () => {
     expect(titles('peabody')).toContain('Miss Peabody');
     expect(titles('magma')).toContain('Magma');
+    expect(titles('camula')).toContain('Castelo da Camula');
   });
 
   it('põe o jogo antes dos personagens', () => {
@@ -22,6 +23,6 @@ describe('SearchIndex', () => {
   });
 
   it('sem texto, sugere jogos e mods', () => {
-    expect(titles('')).toHaveLength(9);
+    expect(titles('')).toHaveLength(13);
   });
 });
